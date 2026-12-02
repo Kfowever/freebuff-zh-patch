@@ -13,6 +13,8 @@ function element(tagName = 'div', parentElement = null, attributes = {}) {
     matches(selector) {
       return selector.split(',').some(part => {
         part = part.trim()
+        if (part === '#sheet #message') return this.attributes.id === 'message' && !!this.parentElement?.closest('#sheet')
+        if (part.startsWith('#')) return this.attributes.id === part.slice(1)
         if (part.startsWith('.')) return (this.attributes.class ?? '').split(' ').includes(part.slice(1))
         if (part === '[data-freebuff-zh-ignore]') return this.hasAttribute('data-freebuff-zh-ignore')
         if (part === '[contenteditable]:not([contenteditable="false"])') {
@@ -619,5 +621,29 @@ for (const protection of ['none', 'outer-bubble', 'explicit', 'editable', 'wrong
 }
 for (const selector of ['fb-doc-heading-text', 'fb-slide-el-text', 'fb-design-layer-name', 'fb-sheet-cell-text']) {
   runScenario(`artifact user content (${selector})`, element('div', null, { class: selector }))
+}
+{
+  const root = element('main')
+  const bubble = element('div', root, { class: 'companion-bubble', 'data-kind': 'status' })
+  const text = element('span', bubble, { class: 'companion-bubble-text' })
+  text.textContent = 'You just unlocked Nova $&! Try him out'
+  bubble.childNodes.push(text)
+  const input = element('input', root, { class: 'companion-pill-input', placeholder: 'Click or Ctrl+Alt+Space to type' })
+  const sheet = element('section', root, { id: 'sheet' })
+  const origin = element('h1', sheet, { id: 'title' })
+  origin.textContent = 'localhost:5173 says'
+  const message = element('p', sheet, { id: 'message' })
+  message.textContent = 'Plan'
+  sheet.childNodes.push(origin, message)
+  root.childNodes.push(bubble, input, sheet)
+  const { onMutation } = boot(root)
+  equal(text.textContent, '你刚解锁了 Nova $&！快来试试吧', 'companion message preserves the unlocked name')
+  equal(input.getAttribute('placeholder'), '点击或按 Ctrl+Alt+Space 输入', 'companion keeps the platform shortcut')
+  equal(origin.textContent, 'localhost:5173 提示', 'native browser dialog retains the origin')
+  equal(message.textContent, 'Plan', 'native browser dialog retains the page message')
+  bubble.setAttribute('data-kind', 'question')
+  text.childNodes[0].nodeValue = 'Plan'
+  onMutation([{ type: 'characterData', target: text.childNodes[0] }])
+  equal(text.textContent, 'Plan', 'companion preserves a question supplied by the agent')
 }
 console.log(`PASS: ${assertions} DOM protection assertions (DOM doubles)`)

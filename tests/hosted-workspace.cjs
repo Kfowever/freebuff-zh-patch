@@ -47,4 +47,56 @@ for(const [url,top,expected]of [['https://freebuff.com/workspace',true,1],['http
   assert.equal(shown.options, unrelated)
   assertions += 13
 }
-console.log('PASS: '+assertions+' hosted-workspace and native quit assertions (mock Electron)');
+{
+  const profile = JSON.parse(fs.readFileSync(path.join(__dirname, '../library/profiles/0.0.208.0.json'), 'utf8'))
+  for (const key of ['startup', 'hosted']) {
+    assert.equal(Buffer.byteLength(profile[key + 'OriginalText']), Buffer.byteLength(profile[key + 'LocalizedText']), key)
+  }
+  new vm.Script(profile.hostedLocalizedText)
+  const injection = profile.hostedLocalizedText.split('const { app, BrowserWindow')[0]
+  const runtime = fs.readFileSync(path.join(__dirname, '../library/freebuff-zh-cn.js'), 'utf8')
+  const url = require('node:url')
+  const resourcesPath = path.resolve('resources')
+  const localUrl = name => url.pathToFileURL(path.join(resourcesPath, 'app.asar', 'electron', name)).href
+  let create
+  const menu = { companionMenuTemplate: (_view, actions) => [
+    { label: 'Nova $& is thinking', enabled: false },
+    { label: 'Hide companion', click: actions.hide },
+    { label: 'Fall asleep after', submenu: [{ label: '5 min' }] },
+    { label: 'Microphone', submenu: [{ label: 'System default' }, { label: 'Quiet' }] },
+  ] }
+  vm.runInNewContext(injection, {
+    fs: { readFileSync: () => runtime }, path, process: { resourcesPath },
+    queueMicrotask: run => run(),
+    require: id => id === './companion/menu.cjs' ? menu : require(id),
+    app: { on: (_event, handler) => { create = handler } },
+    BrowserWindow: { fromWebContents: w => w.isWindow ? {} : null },
+    askSync: () => 1,
+    URL, console,
+  })
+  for (const [href, isWindow, inject] of [
+    [localUrl('companion/renderer/companion.html'), true, true],
+    [localUrl('browser-dialog.html'), false, true],
+    [localUrl('some-other-page.html'), true, false],
+    [localUrl('browser-dialog.html') + '.bak', false, false],
+    ['https://freebuff.com/workspace', true, true],
+    ['https://freebuff.com/workspace', false, false],
+    ['https://freebuff.com.example/workspace', true, false],
+  ]) {
+    let count = 0
+    create({}, { isWindow, on: (_event, handler) => handler(), getURL: () => href,
+      executeJavaScript: code => { assert.equal(code, runtime); count++; return Promise.resolve() } })
+    assert.equal(count, Number(inject), href)
+    assertions++
+  }
+  const actions = { hide() {} }
+  const items = menu.companionMenuTemplate({}, actions)
+  assert.equal(items[0].label, 'Nova $& 正在思考')
+  assert.equal(items[1].label, '隐藏伙伴')
+  assert.equal(items[1].click, actions.hide)
+  assert.equal(items[2].submenu[0].label, '5 分钟')
+  assert.equal(items[3].submenu[0].label, '系统默认')
+  assert.equal(items[3].submenu[1].label, 'Quiet')
+  assertions += 8
+}
+console.log('PASS: '+assertions+' hosted-workspace and native dialog/menu assertions (mock Electron)');
