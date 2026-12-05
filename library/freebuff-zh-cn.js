@@ -8,11 +8,321 @@
   'use strict'
 
   const PATCH_ID = 'freebuff-zh-cn'
-  const PATCH_VERSION = '0.10.11'
+  const PATCH_VERSION = '0.10.12'
   if (globalThis.__FREEBUFF_ZH_PATCH__?.id === PATCH_ID) return
 
   const exact = new Map(
     Object.entries({
+      // Freebuff 0.0.209: labels verified in the running desktop app.
+      "Buffy reminders Buffy could not run": "Buffy 提醒：Buffy 无法运行",
+      "Collapse Projects": "折叠项目列表",
+      "Expand Projects": "展开项目列表",
+      "Workspace for New thread": "新建聊天的工作区",
+      "Starter plan": "Starter 方案",
+      "Plus plan": "Plus 方案",
+      "Pro plan": "Pro 方案",
+      "Your support agent, on WhatsApp": "让你的客服智能体接入 WhatsApp",
+      "Connect customer conversations to your AI agent with Photon.": "使用 Photon 将客户对话转接给你的 AI 智能体。",
+      "Add WhatsApp": "接入 WhatsApp",
+      "XP": "经验值",
+      "From Claude Code, Codex or Cursor": "来自 Claude Code、Codex 或 Cursor",
+      "Scan this computer": "扫描这台电脑",
+      "Buffy reminders": "Buffy 提醒",
+      "Buffy could not run": "Buffy 无法运行",
+      "Streak reminders": "连续使用提醒",
+      "Disable notifications when the app is focused": "应用处于前台时关闭通知",
+      "Hooks": "钩子",
+      "Panels": "面板",
+      "Navigation": "导航",
+      "Toggle changes": "显示或隐藏更改面板",
+      "Toggle browser": "显示或隐藏浏览器",
+      "Show keyboard shortcuts": "显示键盘快捷键",
+      "Next chat needing attention": "下一个需要处理的聊天",
+      "Go to last tab": "转到最后一个标签页",
+      "Close tab": "关闭标签页",
+      "Close other tabs": "关闭其他标签页",
+      "Stop agent": "停止智能体",
+      "Find next": "查找下一个",
+      "Find previous": "查找上一个",
+      "Choose model": "选择模型",
+      "Open side chat": "打开侧边聊天",
+      "Pin or unpin chat": "置顶或取消置顶聊天",
+      "Mark chat unread": "标记聊天为未读",
+      "Copy chat link": "复制聊天链接",
+      "No project": "无所属项目",
+      "Yours": "我的作品",
+      "Make something new": "创建新作品",
+      "Whiteboards": "白板",
+      "Designs": "设计",
+      "Docs": "文档",
+      "Custom themes": "自定义主题",
+      "Invite a friend": "邀请好友",
+      "7-day streak": "连续使用 7 天",
+      "7 Day streak": "连续使用 7 天",
+      "65-inch 4K TV": "65 英寸 4K 电视",
+      "T-shirt": "T 恤",
+      "Hoodie": "连帽衫",
+      "27-inch monitor": "27 英寸显示器",
+      "Freebuff merchandise cannot be shipped to Belarus, Cuba, Ecuador, Iran, North Korea, Palestine, Russia, Syria and Ukraine.": "Freebuff 周边商品无法寄送至白俄罗斯、古巴、厄瓜多尔、伊朗、朝鲜、巴勒斯坦、俄罗斯、叙利亚和乌克兰。",
+      "Support": "支持",
+      "Incognito": "隐身",
+      "Loading Freebuff": "正在加载 Freebuff",
+      "Freebuff: The free coding agent": "Freebuff · 免费编程智能体",
+      "Freebuff Desktop": "Freebuff 桌面版",
+      "Import again": "重新导入",
+      "Add credits to put a key in the prompt.": "添加额度后，即可在提示词中附上密钥。",
+      "About authentication": "关于身份验证",
+      "OpenRouter, OpenAI-compatible": "OpenRouter、兼容 OpenAI 的服务",
+      "Powerful: Performs like Opus 5": "Powerful：性能媲美 Opus 5",
+      "Review tools": "审查工具",
+      "Now playing": "正在播放",
+      // Freebuff 0.0.209: video, PDF and workspace controls.
+      "View this version": "查看此版本",
+      "Saved preview unavailable": "已保存的预览不可用",
+      "Expand here": "在此展开",
+      "Couldn’t open it here": "无法在此处打开",
+      "Videos": "视频",
+      "Edit your message": "编辑你的消息",
+      "Couldn’t load chats": "无法加载聊天",
+      "Couldn’t load artifacts": "无法加载作品",
+      "Couldn’t load sites": "无法加载站点",
+      "Filter results": "筛选结果",
+      "Everything": "全部",
+      "Search older chats": "搜索更早的聊天",
+      "Sign-in link": "登录链接",
+      "Code from Google": "Google 提供的验证码",
+      "Paste the code or redirect URL": "粘贴验证码或重定向网址",
+      "Checking sign-in…": "正在检查登录状态…",
+      "Retry status check": "重新检查状态",
+      "Installation": "安装",
+      "Installed on this computer": "已安装到此电脑",
+      "Update Freebuff Desktop to sign in with Google.": "请更新 Freebuff Desktop，以便使用 Google 登录。",
+      "Checking installation…": "正在检查安装状态…",
+      "Caption settings": "字幕设置",
+      "Source in": "源素材入点",
+      "Source out": "源素材出点",
+      "Audio settings": "音频设置",
+      "Fade in (s)": "淡入（秒）",
+      "Fade out (s)": "淡出（秒）",
+      "Volume (%)": "音量（%）",
+      "Lower third": "下三分之一字幕",
+      "Title settings": "标题设置",
+      "Fade in and out": "淡入淡出",
+      "Slide in": "滑入",
+      "Font size (%)": "字号（%）",
+      "Source preview": "素材预览",
+      "Source playhead": "素材播放头",
+      "Trim source": "裁剪素材",
+      "Set in to playhead": "将入点设为播放头位置",
+      "Source out (exclusive)": "源素材出点（不含）",
+      "Set out after playhead": "将出点设在播放头之后",
+      "Media gallery": "媒体库",
+      "Back to media": "返回媒体库",
+      "Import media": "导入媒体",
+      "Search transcript": "搜索转录文本",
+      "Clear transcript search": "清除转录搜索",
+      "Transcript matches": "转录匹配项",
+      "Add to timeline": "添加到时间线",
+      "Drop video, images or audio here": "将视频、图片或音频拖到这里",
+      "No media in this project yet.": "此项目中还没有媒体。",
+      "Drop to add to the gallery": "拖到此处以添加到媒体库",
+      "Cut at playhead": "在播放头位置剪切",
+      "Portrait": "竖屏",
+      "Resize timeline": "调整时间线大小",
+      "Could not import file.": "无法导入文件。",
+      "Could not generate captions.": "无法生成字幕。",
+      "Playhead": "播放头",
+      "Video editor": "视频编辑器",
+      "That video position is no longer available": "该视频位置已不可用",
+      "Open media gallery": "打开媒体库",
+      "Drop to add to the timeline": "拖到此处以添加到时间线",
+      "Video tools": "视频工具",
+      "Loop playback": "循环播放",
+      "Playhead and duration": "播放头和时长",
+      "Comment at playhead": "在播放头位置发表评论",
+      "Importing media": "正在导入媒体",
+      "Add title": "添加标题",
+      "Add title (T)": "添加标题 (T)",
+      "Timeline editing": "时间线编辑",
+      "Cut at playhead (B)": "在播放头位置剪切 (B)",
+      "Merge adjacent pieces from the same source": "合并同一素材中相邻的片段",
+      "Merge with previous clip": "与上一片段合并",
+      "Merge with next clip": "与下一片段合并",
+      "Timeline selection": "时间线选择",
+      "Select playhead": "选择播放头",
+      "Mark range": "标记范围",
+      "Timeline magnification": "时间线缩放级别",
+      "Timeline zoom": "时间线缩放",
+      "Timeline comments": "时间线评论",
+      "Clips": "片段",
+      "Captions": "字幕",
+      "Caption cues": "字幕条目",
+      "Generating captions": "正在生成字幕",
+      "Music or voice track": "音乐或旁白音轨",
+      "Mark a time range": "标记时间范围",
+      "Range start": "范围起点",
+      "Range end (exclusive)": "范围终点（不包含）",
+      "Clip settings": "片段设置",
+      "Move clip earlier": "将片段前移",
+      "Move clip later": "将片段后移",
+      "Video title": "视频标题",
+      "This video can’t be displayed.": "无法显示此视频。",
+      "Video export failed.": "视频导出失败。",
+      "Download video": "下载视频",
+      "Enter a 3- or 6-digit hex colour.": "请输入 3 位或 6 位十六进制颜色值。",
+      "This version of the PDF can’t be displayed.": "无法显示此 PDF 版本。",
+      "Import canceled": "导入已取消",
+      "Only some of the pictures could be read.": "只能读取部分图片。",
+      "This source could not be read.": "无法读取此素材。",
+      "Could not load this source.": "无法加载此素材。",
+      "Could not play this source.": "无法播放此素材。",
+      "Pause source": "暂停素材",
+      "Play source": "播放素材",
+      "No transcript matches.": "没有匹配的转录文本。",
+      "Generate captions to search spoken words here.": "生成字幕后，即可在此搜索语音内容。",
+      "Step one frame": "逐帧前进",
+      "Step ten frames": "前进十帧",
+      "Jump to start / end": "跳到开头 / 结尾",
+      "Add title at playhead": "在播放头位置添加标题",
+      "Nudge focused caption": "微调当前字幕",
+      "Nudge caption ten frames": "将字幕微调十帧",
+      "Delete selection": "删除所选内容",
+      "Wait for this video to finish saving": "等待此视频保存完成",
+      "Delete selected title": "删除所选标题",
+      "Delete selected clip": "删除所选片段",
+      "Delete selected caption": "删除所选字幕",
+      "Delete selected audio track": "删除所选音轨",
+      "This media is not in the gallery": "此媒体不在媒体库中",
+      "All generated captions must refer to the chosen video source": "所有生成的字幕都必须对应所选视频素材",
+      "This source already has captions. Edit them before generating a new transcript.": "此素材已有字幕。请先编辑现有字幕，再生成新的转录文本。",
+      "Choose a clip that uses this caption’s source": "请选择使用此字幕所对应素材的片段",
+      "Choose neighboring clips with continuous footage from the same source, matching audio settings, and compatible caption timing": "请选择相邻片段：它们必须来自同一素材的连续画面，音频设置相同，字幕时间也兼容",
+      "Split inside the clip, away from its ends": "请在片段内部剪切，避开片段两端",
+      "Only video clips have audio": "只有视频片段包含音频",
+      "The timeline has reached its clip limit.": "时间线已达到片段数量上限。",
+      "The timeline is full.": "时间线已满。",
+      "The selected source range does not fit on the timeline. Choose a shorter range.": "所选素材范围无法放入时间线。请选择更短的范围。",
+      "Import up to 20 files at a time.": "每次最多导入 20 个文件。",
+      "Use MP4, WebM, PNG, JPEG, WebP, MP3, or WAV.": "请使用 MP4、WebM、PNG、JPEG、WebP、MP3 或 WAV。",
+      "The media gallery is full.": "媒体库已满。",
+      "Untitled media": "未命名媒体",
+      "A source could not be loaded. Try reopening the video.": "无法加载某个素材。请尝试重新打开视频。",
+      "Add media to start": "添加媒体以开始",
+      "No video yet": "还没有视频",
+      "Exit fullscreen": "退出全屏",
+      "Enter fullscreen": "进入全屏",
+      "Select range": "选择范围",
+      "Choose start and end times within the timeline. The end must be after the start.": "请选择时间线内的起止时间。结束时间必须晚于开始时间。",
+      "Unmute clip": "取消片段静音",
+      "Mute clip": "将片段静音",
+      "Media import is unavailable.": "媒体导入不可用。",
+      "Caption generation is unavailable.": "字幕生成功能不可用。",
+      "You’re offline, so this video isn’t saved yet.": "你当前处于离线状态，此视频尚未保存。",
+      "This video isn’t saved yet.": "此视频尚未保存。",
+      "Release to send": "松开发送",
+      "Untitled video": "未命名视频",
+      "Ask Buffy to edit this slide": "让 Buffy 编辑此幻灯片",
+      "Opening PDF…": "正在打开 PDF…",
+      "Couldn’t open the PDF.": "无法打开 PDF。",
+      "Organize PDF pages": "整理 PDF 页面",
+      "Add pages": "添加页面",
+      "Selected pages": "已选页面",
+      "Couldn’t extract selected pages": "无法提取所选页面",
+      "Organize pages": "整理页面",
+      "PDF tools": "PDF 工具",
+      "PDF pages": "PDF 页面",
+      "Find in PDF": "在 PDF 中查找",
+      "Selected target": "已选目标",
+      "Couldn’t show this artifact.": "无法显示此作品。",
+      "Couldn’t open this PDF as an artifact.": "无法将此 PDF 作为作品打开。",
+      "Open as artifact": "作为作品打开",
+      "The signature could not be placed.": "无法放置签名。",
+      "Signature method": "签名方式",
+      "Drawing area": "绘制区域",
+      "Type your signature": "输入签名",
+      "Signature image": "签名图片",
+      "Open PDF comment": "打开 PDF 批注",
+      "Markup tools": "标注工具",
+      "Couldn’t export this PDF.": "无法导出此 PDF。",
+      "Preparing PDF": "正在准备 PDF",
+      "PDF selection": "PDF 选区",
+      "Verify work email": "验证工作邮箱",
+      "Install Desktop": "安装桌面版",
+      "Install mobile": "安装移动版",
+      "You’re not in the server yet.": "你还没有加入服务器。",
+      "I’ve joined": "我已加入",
+      "PDF pages are not supported as image renders.": "PDF 页面暂不支持以图像形式渲染。",
+      "PDF source files": "PDF 源文件",
+      "Project title": "项目标题",
+      "No clip": "无片段",
+      "Source range": "源素材范围",
+      "Clip audio": "片段音频",
+      "No audio track": "没有音轨",
+      "Volume": "音量",
+      "Fade out": "淡出",
+      "This PDF can’t be displayed.": "无法显示此 PDF。",
+      "Couldn’t undo Buffy’s edit. Try again.": "无法撤销 Buffy 的修改。请重试。",
+      "Jump to changes": "跳转到更改处",
+      "Dismiss Buffy update": "关闭 Buffy 更新提示",
+      "Color presets": "颜色预设",
+      "Text annotation": "文本批注",
+      "Selected markup": "已选标注",
+      "Annotation color": "批注颜色",
+      "Delete markup": "删除标注",
+      "PDF text": "PDF 文本",
+      "Type here": "在此输入",
+      "PDF note": "PDF 便笺",
+      "Write a note": "写下备注",
+      "Powerful performs on the level of Claude Opus 5, and it is the setup we have optimized the most, after over a million users. You can turn it back on at the top of the model list.": "Powerful 的表现可与 Claude Opus 5 媲美，也是经过逾百万用户使用后优化最充分的方案。你可以在模型列表顶部重新开启它。",
+      "Runs the Antigravity CLI on this computer with your Google account. Choose it in the model picker for a local Code chat.": "用你的 Google 账号在此电脑上运行 Antigravity CLI。开启本地代码聊天时，可在模型选择器中选用。",
+      "This sign-in link expired. Sign in again to get a fresh link.": "登录链接已过期，请重新登录以获取新链接。",
+      "Copy the sign-in link and open it in your browser.": "复制登录链接并在浏览器中打开。",
+      "Sign in with Google": "使用 Google 登录",
+      "Connection unconfirmed": "连接尚未确认",
+      "Install Antigravity": "安装 Antigravity",
+      "Update Desktop": "更新桌面版",
+      "Desktop only": "仅限桌面版",
+      "Update Freebuff Desktop to set up Antigravity.": "请更新 Freebuff 桌面版以配置 Antigravity。",
+      "Open Freebuff Desktop to set up Antigravity on your computer.": "请打开 Freebuff 桌面版，在此电脑上配置 Antigravity。",
+      "Choose a Buffy model in this chat to edit the selected Video target.": "请在此聊天中选择 Buffy 模型，以编辑选中的视频内容。",
+      "Artifact preview does not match the card": "作品预览与卡片不一致",
+      "Artifact preview version is unavailable": "此版本的作品预览不可用",
+      "Transcribing, then sending": "正在转写，完成后自动发送",
+      "PDF page count does not match its source": "PDF 页数与源文件不一致",
+      "PDF files must be 20 MB or smaller": "PDF 文件不得超过 20 MB",
+      "This PDF is empty": "此 PDF 为空",
+      "Couldn’t add this PDF": "无法添加此 PDF",
+      "Fit width": "适应宽度",
+      "Couldn’t open the PDF": "无法打开 PDF",
+      "Couldn’t read this PDF from project files.": "无法从项目文件中读取此 PDF。",
+      "Choose a PNG or JPEG image up to 5 MB.": "请选择不超过 5 MB 的 PNG 或 JPEG 图像。",
+      "Placing signature": "正在放置签名",
+      "Image uploads aren’t available for this PDF.": "此 PDF 无法上传图片。",
+      "Choose a PNG or JPEG signature.": "请选择 PNG 或 JPEG 格式的签名图片。",
+      "That address has already earned its XP.": "该邮箱地址已领取过经验值。",
+      "Join our server": "加入我们的服务器",
+      "Enjoy your reward!": "请查收你的奖励！",
+      "PDF rendering is unavailable here.": "当前无法渲染 PDF。",
+      "Upgrade for 5x the limits.": "升级可获得 5 倍额度。",
+      "You’ve hit a free limit. Upgrade to bring them back now.": "免费额度已用尽，升级即可恢复使用。",
+      "A limit has been reached. Sites resume when it resets.": "额度已用尽，重置后可继续使用站点功能。",
+      "Other PDF edits depend on this change": "其他 PDF 编辑依赖此更改",
+      "Frame rate": "帧率",
+      "Audio track": "音轨",
+      "Video format": "视频格式",
+      "Outside the clip": "超出片段范围",
+      "View PDF versions": "查看 PDF 版本",
+      "This PDF source is unavailable.": "此 PDF 源文件不可用。",
+      "The original Buffy edit is unavailable.": "Buffy 原先的编辑记录不可用。",
+      "You no longer have permission to edit this deck.": "你已没有编辑此演示文稿的权限。",
+      "Wait for the current edits to finish saving, then try again.": "请等待当前修改保存后再试。",
+      "Newer edits overlap with this change. They were kept.": "较新的编辑与此更改重叠，已保留较新的编辑。",
+      "Finish the current edit, then try Undo again.": "请完成当前编辑，再尝试撤销。",
+      "The previous slide content could not be restored safely.": "无法安全还原幻灯片之前的内容。",
+      "Add image to timeline": "将图片添加到时间轴",
+      "Play selection": "播放所选内容",
+      "Add selection to timeline": "将所选内容添加到时间轴",
+      "Generate captions": "生成字幕",
       // Freebuff 0.0.208: workspace, settings and artifact tools.
       "Powerful performs on the level of Claude Opus 5, and it is the setup we have optimized the most, after nearly a million users. You can turn it back on at the top of the model list.": "Powerful 的表现可与 Claude Opus 5 媲美，也是近百万用户使用后我们优化得最充分的方案。你可以在模型列表顶部重新开启它。",
       "Stop and reply": "停止并回复",
@@ -5609,6 +5919,44 @@
   }
 
   const patterns = [
+    [/^([\d,]+(?::[0-5]\d)?) left of ([\d,]+(?::[0-5]\d)?)$/, '剩余 $1 / $2'],
+    [/^([\d,]+(?::[0-5]\d)?) of ([\d,]+(?::[0-5]\d)?) hours used, ([\d,]+(?::[0-5]\d)?) left( \(last known\))?\.?(?: (Balances now read in hours instead of Freebucks: .+))?$/, (_match, used, limit, left, stale, conversion) =>
+      '已用 ' + used + ' / ' + limit + '，剩余 ' + left + (used.includes(':') ? '（时:分）' : ' 小时') + (stale ? '（上次已知余额）' : '') + (conversion ? '。' + translateValue(conversion) : '')],
+    [/^Change (.+) shortcut$/, (match, command) => {
+      const title = command[0].toUpperCase() + command.slice(1)
+      const translated = translateValue(title)
+      return translated !== title ? '更改快捷键：' + translated : match
+    }],
+    [/^Go to tab (\d+)$/, '转到第 $1 个标签页'],
+    [/^(\d+) archived chats?$/, '$1 条已归档聊天'],
+    [/^(?:All )?(Popular|Developer tools|Communication|Docs & projects|Files & design|Sales & support|Payments & finance|Marketing & analytics|AI & research) apps$/, (match, category) => {
+      const translated = translateValue(category + (category === 'Popular' ? ' apps' : ''))
+      return match.startsWith('All ') ? '所有' + translated + (category === 'Popular' ? '' : '应用') : translated + (category === 'Popular' ? '' : '应用')
+    }],
+    [/^(\d+)-day streak$/, '连续使用 $1 天'],
+    [/^(\d+) days? to go$/, '还差 $1 天'],
+    [/^(Start a streak|\d+ day streak), (\d+) of (\d+) days this week(, today not counted yet)?$/, (_match, action, count, total, pending) =>
+      (action === 'Start a streak' ? '开始连续使用' : action.split(' ')[0] + ' 天连续使用') + '，本周已完成 ' + count + ' / ' + total + ' 天' + (pending ? '，今天尚未计入' : '')],
+    [/^Invite friends, (\d+)\/(\d+) joined: open your referrals$/, '邀请好友，已有 $1 / $2 位加入，打开邀请页面'],
+    [/^([\d,.]+) hours? of usage$/, '$1 小时使用额度'],
+    [/^(\+?[\d,.]+) XP$/, '$1 经验值'],
+    [/^(.+), ([\d,.]+) XP$/, (_match, reward, amount) => reward.split(', ').map(translateValue).join('、') + '，' + amount + ' 经验值'],
+    [/^(.*) — Paid plan$/, '$1 — 付费方案'],
+    [/^Auto-archive cloud chats after: (.+)$/, (_match, period) => '云端聊天自动归档时间：' + translateValue(period)],
+    [/^New (Docs|Slides|Sheets|Data|Whiteboards|Designs|Videos|PDFs): start a chat$/, (_match, type) => '新建' + translateValue(type) + '：开始聊天'],
+    [/^Run location: (Local|Cloud)$/, (_match, place) => '运行位置：' + translateValue(place)],
+    [/^(Model|Project|Cloud project): (.+)$/, (_match, field, name) => ({ Model: '模型', Project: '项目', 'Cloud project': '云端项目' })[field] + '：' + name],
+    [/^Ask your agent: Ask your agent$/, '让智能体帮你设置'],
+    [/^(.+) preset$/, (_match, name) => translateValue(name) + '预设'],
+    [/^Add to timeline: (.+)$/, '添加到时间轴：$1'],
+    [/^Playhead at ([\d:.]+)$/, '播放头位于 $1'],
+    [/^Cancel export, (\d+)% complete$/, '取消导出，已完成 $1%'],
+    [/^Rendering (\d+)% — click to cancel$/, '正在渲染 $1% · 点击取消'],
+    [/^Open (.+) as artifact$/, '将 $1 作为作品打开'],
+    [/^Couldn’t render page (\d+)$/, '无法渲染第 $1 页'],
+    [/^A PDF can contain up to (\d+) pages$/, '一个 PDF 最多可包含 $1 页'],
+    [/^This PDF already uses (\d+) sources$/, '此 PDF 已使用 $1 份源文件'],
+    [/^PDFs must be at most ([\d.]+) MB\.$/, 'PDF 文件不得超过 $1 MB。'],
     [/^Could not save that message: keep it under ([\d,]+) characters$/, '无法保存此消息：长度必须少于 $1 个字符'],
     [/^That would split the merged cells (.+)\. Unmerge them first$/, '此操作会拆分已合并的单元格 $1，请先取消合并'],
     [/^(\d+)-day streak(!)?$/, (_match, days, emphatic) => `连续使用 ${days} 天${emphatic ? '！' : ''}`],
@@ -6377,7 +6725,7 @@
     return `${sessionPeriod(period)}的${sessionTier(tier)}已用尽 · 将在 ${remaining} 后重置`
   }
 
-  const translatedAttributes = ['aria-label', 'aria-valuetext', 'aria-placeholder', 'data-placeholder', 'data-tooltip', 'placeholder', 'title']
+  const translatedAttributes = ['aria-label', 'aria-description', 'aria-valuetext', 'aria-placeholder', 'data-placeholder', 'data-tooltip', 'placeholder', 'title']
   const ignoredContentSelector = [
     'script',
     'style',
@@ -6451,6 +6799,16 @@
     '.fb-design-layer-name',
     '.fb-sheet-cell-text',
     '.fb-sheet-chart-title',
+    '.fb-video-header-title',
+    '.fb-video-frame-caption',
+    '.fb-video-frame-title',
+    '.fb-video-item-name',
+    '.fb-video-media-name',
+    '.fb-video-transcript-cue',
+    '.fb-pdf-text',
+    '.fb-pdf-mark-text',
+    '.fb-pdf-sticky-content',
+    '.fb-pdf-field-value',
     '.companion-note-title',
     '.companion-note-said',
     '#sheet #message',
@@ -6730,6 +7088,36 @@
 
   function translateUiLabel(value, element) {
     const key = value.trim()
+    if (key === 'Search' && element.closest?.('.workspace-search-button, .workspace-search-modal')) return value.replace(key, '搜索')
+    if (key === 'Filter' && element.closest?.('.workspace-search-filter')) return value.replace(key, '筛选')
+    if (key === 'Join' && element.closest?.('.xp-earn')) return value.replace(key, '加入')
+    if (key === '-day streak' && element.matches?.('.xp-earn-label')) return ' 天连续使用'
+    if (key === 'left of' && element.closest?.('.workspace-settings, .workspace-settings-content')) return ' / '
+    if (element.matches?.('.streak-week-name')) {
+      const days = { Mo: '周一', Tu: '周二', We: '周三', Th: '周四', Fr: '周五', Sa: '周六', Su: '周日' }
+      if (Object.hasOwn(days, key)) return value.replace(key, days[key])
+    }
+    if (element.matches?.('.streak-cell-letter')) {
+      const day = element.closest?.('.streak-week-day')
+      const index = Array.from(day?.parentElement?.children ?? []).indexOf(day)
+      if (index >= 0 && key === 'MTWTFSS'[index]) return value.replace(key, '一二三四五六日'[index])
+    }
+    if (element.closest?.('.agent-effort, .reasoning-slider-level, .model-reasoning-labels')) {
+      const levels = { None: '关闭', Minimal: '最低', Low: '低', Medium: '中', High: '高', 'Very high': '很高', Max: '最高', Custom: '自定义' }
+      if (Object.hasOwn(levels, key)) return value.replace(key, levels[key])
+    }
+    if (key === 'Sign' && element.closest?.('.fb-pdf-editor')) return value.replace(key, '签名')
+    if (key === 'Extract' && element.closest?.('.fb-pdf-organizer')) return value.replace(key, '提取')
+    if (element.closest?.('.fb-video-viewer, .fb-artifact-video')) {
+      if (key === 'Out') return value.replace(key, '出点')
+      if (key === 'Black') return value.replace(key, '黑色')
+      if (key === 'Placement') return value.replace(key, '位置')
+    }
+    if (element.matches?.('.fb-video-source-error')) {
+      if (key === 'Use times from') return '请输入 '
+      if (key === 'to') return ' 到 '
+      if (key === '. The out time must come after the in time.') return ' 之间的时间。出点必须晚于入点。'
+    }
     if (element.matches?.('#title') && element.closest?.('#sheet')) {
       if (key === 'This page says') return value.replace(key, '此网页提示')
       const origin = /^([^\s]+) says$/.exec(key)
@@ -6892,15 +7280,26 @@
       if (isUiComposer && !['aria-label', 'aria-placeholder', 'data-placeholder'].includes(name)) continue
       if (!element.hasAttribute(name)) continue
       const before = element.getAttribute(name)
+      const sidebarAction = name === 'aria-label' && element.matches?.('.sidebar-project-toggle, .sidebar-project-new, .sidebar-thread-archive')
+      const archiveAction = name === 'aria-label' && element.closest?.('.workspace-archive')
       let after
-      if (element.matches?.('.companion-pill-input, .companion-pill-tool')) {
+      if (sidebarAction || archiveAction) {
+        const action = /^(Collapse|Expand|Archive|Restore|Delete|New cloud chat from) (.+)$/.exec(before)
+        const labels = { Collapse: '折叠', Expand: '展开', Archive: '归档', Restore: '恢复', Delete: '删除', 'New cloud chat from': '新建云端聊天于' }
+        const fixedNames = { Projects: '项目', Chats: '聊天', 'New chat': '新建聊天', 'New thread': '新建聊天' }
+        if (action) {
+          const label = Object.hasOwn(fixedNames, action[2]) ? fixedNames[action[2]] : action[2]
+          after = action[1] === 'New cloud chat from' ? '在 ' + label + ' 中新建云端聊天' : labels[action[1]] + ' ' + label
+        } else after = translateValue(before)
+      } else if (element.matches?.('.companion-pill-input, .companion-pill-tool')) {
         const shortcut = /^Click or (.+) to type$/.exec(before)
         after = shortcut ? '点击或按 ' + shortcut[1] + ' 输入' :
           Object.hasOwn(companionLabels, before) ? companionLabels[before] : translateValue(before)
       } else if (name === 'aria-label' && element.matches?.('.workspace-typing-indicator')) {
         after = translateTypingLabel(before, element)
       } else {
-        after = before === 'Search' ? translateUiLabel(before, element) : translateValue(before)
+        const scoped = /^(?:Search|Filter|Join|Sign|Extract|Out|Black|Placement)$/.test(before)
+        after = (scoped ? translateUiLabel(before, element) : undefined) ?? translateValue(before)
       }
       if (after !== before) {
         element.setAttribute(name, after)

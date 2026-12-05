@@ -47,8 +47,9 @@ for(const [url,top,expected]of [['https://freebuff.com/workspace',true,1],['http
   assert.equal(shown.options, unrelated)
   assertions += 13
 }
-{
-  const profile = JSON.parse(fs.readFileSync(path.join(__dirname, '../library/profiles/0.0.208.0.json'), 'utf8'))
+for (const version of ['0.0.208.0', '0.0.209.0']) {
+  const profile = JSON.parse(fs.readFileSync(path.join(__dirname, `../library/profiles/${version}.json`), 'utf8'))
+  assert.equal(profile.appVersion, version)
   for (const key of ['startup', 'hosted']) {
     assert.equal(Buffer.byteLength(profile[key + 'OriginalText']), Buffer.byteLength(profile[key + 'LocalizedText']), key)
   }
@@ -97,6 +98,6 @@ for(const [url,top,expected]of [['https://freebuff.com/workspace',true,1],['http
   assert.equal(items[2].submenu[0].label, '5 分钟')
   assert.equal(items[3].submenu[0].label, '系统默认')
   assert.equal(items[3].submenu[1].label, 'Quiet')
-  assertions += 8
+  assertions += 9
 }
 console.log('PASS: '+assertions+' hosted-workspace and native dialog/menu assertions (mock Electron)');

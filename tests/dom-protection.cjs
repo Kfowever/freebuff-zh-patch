@@ -619,8 +619,45 @@ for (const protection of ['none', 'outer-bubble', 'explicit', 'editable', 'wrong
   boot(toolbar)
   equal(search.getAttribute('placeholder'), '搜索', 'artifact search placeholder is localized')
 }
-for (const selector of ['fb-doc-heading-text', 'fb-slide-el-text', 'fb-design-layer-name', 'fb-sheet-cell-text']) {
+for (const selector of [
+  'fb-doc-heading-text', 'fb-slide-el-text', 'fb-design-layer-name', 'fb-sheet-cell-text',
+  'fb-video-frame-caption', 'fb-video-frame-title', 'fb-video-media-name', 'fb-video-transcript-cue',
+  'fb-pdf-text', 'fb-pdf-mark-text', 'fb-pdf-sticky-content', 'fb-pdf-field-value',
+]) {
   runScenario(`artifact user content (${selector})`, element('div', null, { class: selector }))
+}
+{
+  const editor = element('div', null, { class: 'fb-artifact-video' })
+  const rangeError = element('p', editor, { class: 'fb-video-source-error' })
+  for (const value of ['Use times from ', '0:00', ' to ', '0:27', '. The out time must come after the in time.']) {
+    rangeError.childNodes.push({ nodeType: 3, parentElement: rangeError, nodeValue: value })
+  }
+  const exportButton = element('button', editor, { 'aria-label': 'Cancel export, 34% complete' })
+  editor.childNodes.push(rangeError, exportButton)
+  boot(editor)
+  equal(rangeError.textContent, '请输入 0:00 到 0:27 之间的时间。出点必须晚于入点。', 'trim times are preserved')
+  equal(exportButton.getAttribute('aria-label'), '取消导出，已完成 34%', 'export progress is preserved')
+}
+{
+  const settings = element('main', null, { class: 'workspace-settings' })
+  const balance = element('span', settings)
+  for (const value of ['2:00', ' left of ', '5:00']) {
+    balance.childNodes.push({ nodeType: 3, parentElement: balance, nodeValue: value })
+  }
+  const rewards = element('section', settings, { class: 'xp-earn' })
+  const streak = element('span', rewards, { class: 'xp-earn-label' })
+  streak.childNodes.push({ nodeType: 3, parentElement: streak, nodeValue: '7' },
+    { nodeType: 3, parentElement: streak, nodeValue: '-day streak' })
+  const join = element('button', rewards)
+  join.textContent = 'Join'
+  rewards.childNodes.push(streak, join)
+  const toggle = element('button', settings, { 'aria-label': 'Buffy reminders Buffy could not run' })
+  settings.childNodes.push(balance, rewards, toggle)
+  boot(settings)
+  equal(balance.textContent, '2:00 / 5:00', 'split billing balance preserves both values')
+  equal(streak.textContent, '7 天连续使用', 'reward streak preserves the requirement')
+  equal(join.textContent, '加入', 'reward Join button is localized')
+  equal(toggle.getAttribute('aria-label'), 'Buffy 提醒：Buffy 无法运行', 'combined notification is localized')
 }
 {
   const root = element('main')
