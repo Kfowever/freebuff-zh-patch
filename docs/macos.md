@@ -23,17 +23,13 @@ Freebuff 的 Windows 构建把 `electron/main.cjs` 和启动页打包成 **CRLF*
 
 macOS 的 `.app` 带 Developer ID 签名和苹果公证。改动 `app.asar` 之后签名立即失效，系统会拒绝启动。
 
-安装脚本因此在替换完成后执行：
-
-```bash
-codesign --force --deep --sign - /Applications/Freebuff.app
-```
-
-ad-hoc 签名的代价：首次启动需要**右键 →「打开」**确认一次，之后正常。
+安装脚本会修改副本并重新签名，通过签名校验后才替换正在使用的应用。首次启动时，macOS 可能要求确认打开。
 
 > Electron 的 `ElectronAsarIntegrity` 在 Freebuff 里是**关闭**的（`EnableEmbeddedAsarIntegrityValidation: Disabled`），所以 `Info.plist` 里的 asar 哈希不需要同步更新。
 
 ## 用法
+
+需要 Python 3、对 Freebuff 安装位置的写权限，以及容纳完整备份和临时副本的磁盘空间。从包含汉化脚本和 `library/` 的仓库目录运行：
 
 ```bash
 # 安装（默认）
@@ -54,20 +50,19 @@ FREEBUFF_STATE="$HOME/Library/Application Support/FreebuffZhPatch" \
 ./FreebuffZhPatchMac.sh install
 ```
 
-备份和安装清单保存在 `~/Library/Application Support/FreebuffZhPatch/`，`restore` 会用其中的 `app.asar.orig` 还原并校验。
+完整原版应用的备份按安装位置保存在 `~/Library/Application Support/FreebuffZhPatch/`。恢复时会校验当前安装与备份，放回带原签名的应用。脚本操作的是应用文件，聊天和应用设置仍存放在原来的用户目录中。
 
-## 安全隐患与限制
+## 兼容范围
 
-- **每次 Freebuff 自动更新后都要重新安装。** 更新会覆盖 `app.asar`，汉化随之消失。
-- **不要用系统「自动更新」后直接打开**，先跑 `status` 确认 profile 是否覆盖了新版本。
-- 脚本会在替换前校验：每处文本必须**恰好命中 1 次**，译文与原文必须**长度相等**。任一条件不满足就中止，不修改任何文件。
-- 只支持 `mode: hosted` 的版本（0.0.196 起的全部版本都是 hosted）。
+- Freebuff 更新后，请用对应版本的适配文件重新安装。旧版备份无法用于新版应用。
+- 脚本在副本上校验原文命中次数与字节长度，再检查签名。替换失败时会尝试回滚；如果回滚也失败，脚本会显示恢复副本的位置。
 
 ## 已验证的版本
 
 | Freebuff | macOS | 说明 |
 | --- | --- | --- |
-| 0.0.208 | Apple Silicon (arm64) | install / status / restore 三项均实测通过，`restore` 后 asar 哈希与原版逐字节一致 |
+| 0.0.208 | Apple Silicon (arm64) | 初版脚本实测通过；当前修订已通过官方安装包的补丁检查和安装恢复模拟测试 |
+| 0.0.208 | Intel (x64) | 官方安装包的应用归档与 Apple Silicon 版相同，补丁检查通过，有待真机验证 |
 
 其他版本尚未生成 macOS profile。需要时按下面的做法补：把对应 Windows profile 的两个 `*OriginalText` 字段的 CRLF 换成 LF，重新计算译文长度使两者相等，存为 `<版本>-mac.json`。
 
