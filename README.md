@@ -3,11 +3,11 @@
 [![最新版本](https://img.shields.io/github/v/release/Kfowever/freebuff-zh-patch)](https://github.com/Kfowever/freebuff-zh-patch/releases/latest)
 [![MIT 许可证](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![支持 Windows x64](https://img.shields.io/badge/Windows-x64-0078D4)](#windows-安装要求)
-[![macOS 0.0.208 试用](https://img.shields.io/badge/macOS-0.0.208%20preview-8250DF)](#macos-试用)
+[![macOS 0.0.208](https://img.shields.io/badge/macOS-0.0.208-8250DF)](#macos-安装)
 
-为 Freebuff Windows 和 macOS 桌面版提供非官方简体中文界面，两者共用一套翻译库。Windows 支持一键安装和检查翻译更新，macOS 目前提供试用。
+为 Freebuff Windows 和 macOS 桌面版提供非官方简体中文界面，两者共用一套翻译库。Windows 支持一键安装和检查翻译更新。
 
-**[下载 Windows 汉化包](https://github.com/Kfowever/freebuff-zh-patch/releases/latest)** · [macOS 试用](#macos-试用) · [反馈问题](https://github.com/Kfowever/freebuff-zh-patch/issues/new/choose)
+**[下载 Windows 汉化包](https://github.com/Kfowever/freebuff-zh-patch/releases/latest)** · [macOS 安装](#macos-安装)
 
 ## Windows 安装要求
 
@@ -24,12 +24,12 @@
 
 ## Windows 更新
 
-Freebuff 更新后，先退出 Freebuff，再双击 **检查更新.cmd**。助手会查询 GitHub 兼容清单，下载、校验并应用匹配的翻译库。没有适配版本时，可通过提示打开发布页或反馈 Issue。
+Freebuff 更新后，先退出 Freebuff，再双击 **检查更新.cmd**。助手会查询 GitHub 兼容清单，下载、校验并应用匹配的翻译库。没有适配版本时，可通过提示打开发布页。
 
 官方下载连接超时或持续低速时，自动依次尝试两个国内可访问的加速镜像；清单验证发布签名，安装包验证 SHA-256，全部线路失败后才提示下载失败。
 
 - **检查更新.cmd**：检查并应用匹配的翻译库。
-- **查看状态.cmd**：查看状态、打开发布页或 Issue 页面。
+- **查看状态.cmd**：查看安装状态或打开发布页。
 - **恢复英文.cmd**：还原英文界面。
 
 ## Windows 安装器和翻译库独立
@@ -42,10 +42,9 @@ Freebuff 更新后，先退出 Freebuff，再双击 **检查更新.cmd**。助�
 
 发行页的汉化安装包含所需文件。检查更新时，助手会按需下载和校验新版安装器或翻译库。
 
-## macOS 试用
+## macOS 安装
 
 - 适配 Freebuff **0.0.208**，需要 Python 3。Apple 芯片与 Intel 版共用同一套脚本。
-- 两种官方安装包都通过了补丁文件检查，当前修订的安装和启动有待 Mac 实测。
 - [下载源码 ZIP](https://github.com/Kfowever/freebuff-zh-patch/archive/refs/heads/main.zip) · [安装与恢复说明](docs/macos.md)
 
 ## 备份与隐私
@@ -57,3 +56,5 @@ Windows 更新助手会向本项目 GitHub 获取清单与补丁。共用的界�
 [高级用法与发布维护](docs/installation.md) · [贡献译文](CONTRIBUTING.md) · [开发验证](tests/README.md) · [MIT 许可证](LICENSE)
 
 Unofficial Freebuff Chinese localization / Simplified Chinese language pack for Windows and macOS. Freebuff 及其商标、软件版权归各自权利人所有。
+
+遇到问题请[提交 Issue](https://github.com/Kfowever/freebuff-zh-patch/issues/new/choose)。
