@@ -45,7 +45,7 @@ Freebuff 更新后，先退出 Freebuff，再双击 **检查更新.cmd**。助�
 ## macOS 安装
 
 - 适配 Freebuff **0.0.208**，需要 Python 3。Apple 芯片与 Intel 版共用同一套脚本。
-- [下载源码 ZIP](https://github.com/Kfowever/freebuff-zh-patch/archive/refs/heads/main.zip) · [安装与恢复说明](docs/macos.md)
+- [下载 macOS 汉化安装包](https://github.com/Kfowever/freebuff-zh-patch/releases/download/v0.11.14/Freebuff-macOS-0.0.208.zip) · [安装与恢复说明](docs/macos.md)
 
 ## 备份与隐私
 
