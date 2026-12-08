@@ -2,12 +2,14 @@
 setlocal EnableExtensions
 chcp 65001 >nul
 title Freebuff 汉化助手 - 检查更新
-if not exist "%~dp0FreebuffZhSetup.ps1" (
+set "SETUP=%~dp0translation\FreebuffZhSetup.ps1"
+if not exist "%SETUP%" set "SETUP=%~dp0FreebuffZhSetup.ps1"
+if not exist "%SETUP%" (
     echo 安装文件不完整，请先完整解压压缩包。
     set "RESULT=2"
     goto :finish
 )
-powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%~dp0FreebuffZhSetup.ps1" -Action Check -Interactive %*
+powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File "%SETUP%" -Action Check -Interactive -ConsoleProgress %*
 set "RESULT=%ERRORLEVEL%"
 :finish
 echo.

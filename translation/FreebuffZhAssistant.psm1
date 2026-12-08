@@ -1,7 +1,7 @@
 ﻿Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 $script:Repository = 'Kfowever/freebuff-zh-patch'
-$script:CatalogUrl = 'https://raw.githubusercontent.com/Kfowever/freebuff-zh-patch/main/compatibility.json'
+$script:CatalogUrl = 'https://raw.githubusercontent.com/Kfowever/freebuff-zh-patch/main/translation/compatibility.json'
 $script:CatalogPublicKey = '<RSAKeyValue><Modulus>xe+2SzBZkrrLBq/aNwV/IDanp+iI97TE0qvUbUfF51zjt0hkIJImZMkMnLHHH5U1HgktznUchG/s7OtHdsiQkYUHMU92xtcCu1GQ46zzPWIw0mext2h+J7qTct7ilyNK8zW303QXMKOd2i0ESTBN/GoFKc3gF89buc1hhrS1hq2PK9I9hAqxwIeGVdBVUZt9HPtDAiyx4E5GZTlHkch3U/cushPxbFsK1tAyDdZgRz0Q0AKsKiHk+rhU3a6dw4sKc5CVxgBNaDQZS0V1x6BZ8TmSN8DftXCrJ+0WDFv8CHJVM0NaLS+vNxQ3H84NYIxtIsFzB4Kguxo4AEyKZpBD1/Di3e1sIPI4WeKCxtpgalxk0qfgnArE1GpP9EpsgBo8/FpgjVMjFyTHHj8Fuom3qLnjiSRPw4p+oLS0Wa5fnKoymYdLdj6EZ16wUqLxOihHwXU/VAGl+he7H0kXUygowm/Bry/H/4hZgDS5fgb3cza5HtFWDspoZjVrSxpuhvk1</Modulus><Exponent>AQAB</Exponent></RSAKeyValue>'
 $script:MirrorPrefixes = @('https://ghfast.top/','https://gh-proxy.com/')
 $script:Utf8 = New-Object Text.UTF8Encoding($false)
@@ -125,16 +125,28 @@ function Test-ZhLibrary([string]$Root, [string]$ExpectedVersion = '') {
     if ([regex]::Match($runtime, "const PATCH_VERSION = '([^']+)'").Groups[1].Value -cne $library.version) { throw '翻译库与界面脚本的版本不一致。' }
     return $library
 }
+function Get-ZhInstallerRootFiles {
+    return @('安装.cmd', '恢复英文.cmd', '检查更新.cmd', '查看状态.cmd', 'README.md', 'LICENSE')
+}
+function Get-ZhInstallerFilePath([string]$Root, [string]$Name) {
+    $localFile = Join-Path $Root $Name
+    if ((Split-Path -Leaf $Root) -ceq 'translation' -and
+        (Get-ZhInstallerRootFiles) -ccontains $Name -and
+        -not (Test-Path -LiteralPath $localFile -PathType Leaf)) {
+        return Join-Path (Split-Path -Parent $Root) $Name
+    }
+    return $localFile
+}
 function Test-ZhInstaller([string]$Root, [string]$ExpectedVersion = '') {
     $metadata = Read-ZhJson (Join-Path $Root 'installer.json')
     [void](Assert-ZhVersion ([string]$metadata.version))
     if ($metadata.schemaVersion -ne 1 -or ($ExpectedVersion -and $metadata.version -cne $ExpectedVersion)) { throw '安装器版本或格式不匹配。' }
     $required = @('FreebuffZhSetup.ps1', 'FreebuffZhAssistant.psm1', 'FreebuffZhPatch.ps1')
-    $allowed = $required + @('安装.cmd', '恢复英文.cmd', '检查更新.cmd', '查看状态.cmd', '关闭自动更新.cmd', 'Install-Freebuff-Zh.cmd', 'Restore-Freebuff-Zh.cmd', 'README.md', 'LICENSE')
+    $allowed = $required + @(Get-ZhInstallerRootFiles) + @('关闭自动更新.cmd', 'Install-Freebuff-Zh.cmd', 'Restore-Freebuff-Zh.cmd')
     foreach ($name in $required) { if (-not (Get-ZhValue $metadata.files $name)) { throw '安装器缺少必要文件。' } }
     foreach ($property in $metadata.files.PSObject.Properties) {
         if ($allowed -cnotcontains $property.Name -or [string]$property.Value -notmatch '^[a-fA-F0-9]{64}$' -or
-            (Get-ZhHash (Join-Path $Root $property.Name)) -ine $property.Value) { throw "安装器文件校验失败：$($property.Name)" }
+            (Get-ZhHash (Get-ZhInstallerFilePath $Root $property.Name)) -ine $property.Value) { throw "安装器文件校验失败：$($property.Name)" }
     }
     return $metadata
 }
@@ -291,7 +303,8 @@ function Install-ZhCache([string]$SourceRoot, [string]$StateRoot, [ValidateSet('
     foreach ($name in $names) {
         $destination = Join-Path $stage $name
         [IO.Directory]::CreateDirectory((Split-Path -Parent $destination)) | Out-Null
-        Copy-Item -LiteralPath (Join-Path $SourceRoot $name) -Destination $destination
+        $source = if ($Kind -eq 'installer') { Get-ZhInstallerFilePath $SourceRoot $name } else { Join-Path $SourceRoot $name }
+        Copy-Item -LiteralPath $source -Destination $destination
     }
     if ($Kind -eq 'library') { [void](Test-ZhLibrary $stage $Version) } else { [void](Test-ZhInstaller $stage $Version) }
     # Atomic promotion. Existing version directories and the backup chain stay intact.

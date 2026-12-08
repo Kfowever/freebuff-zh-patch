@@ -1,0 +1,15 @@
+{
+    "schemaVersion":  1,
+    "version":  "0.11.12",
+    "files":  {
+                  "FreebuffZhSetup.ps1":  "68400bf1800a24b8ff30d38802f5243b9432dae7932dd21f6499a155c1a9c3b7",
+                  "FreebuffZhAssistant.psm1":  "34929ee907d47699227787321b87c6ef90dc393da1b2f804e582aed41d5a9d99",
+                  "FreebuffZhPatch.ps1":  "6befed39704dbea56cbf65adf707345b10cf3cea998d39ea99544942085d2873",
+                  "安装.cmd":  "c1234022380cdac12f9c290a6479f47e3f402aa6fc47f1dabd74741f101c38d7",
+                  "恢复英文.cmd":  "7905cde7259b925673961a4aed0d2bf619f34b8fc7c445d637e32fb8b4f63630",
+                  "检查更新.cmd":  "8566247d4fa89ed54a505472c8b23f2fdc94c927fafd92912d0986705cc2540b",
+                  "查看状态.cmd":  "49978392d9c8d53458ab62d9b901aadc5e97f1ef3a0825f761ac491b4da03993",
+                  "README.md":  "8c159980cfaf80cc8976febefbd596f4654bbf597e9d94ca601392d7c8cbe1ff",
+                  "LICENSE":  "1f305ff908a4b961e9f7a6a4e42a9246039c11bc938e46c09c193d869352f9f4"
+              }
+}

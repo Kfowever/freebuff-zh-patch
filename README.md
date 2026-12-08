@@ -1,9 +1,9 @@
 # Freebuff 汉化助手 · Windows / macOS 简体中文
 
-[![最新版本](docs/release-badge.svg)](https://github.com/Kfowever/freebuff-zh-patch/releases/latest)
+[![最新版本](translation/docs/release-badge.svg)](https://github.com/Kfowever/freebuff-zh-patch/releases/latest)
 [![MIT 许可证](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![支持 Windows x64](https://img.shields.io/badge/Windows-x64-0078D4)](#windows-安装要求)
-[![macOS 0.0.208](https://img.shields.io/badge/macOS-0.0.208-8250DF)](#macos-安装)
+[![macOS 0.0.210](https://img.shields.io/badge/macOS-0.0.210-8250DF)](#macos-安装)
 
 为 Freebuff Windows 和 macOS 桌面版提供非官方简体中文界面，两者共用一套翻译库。Windows 支持一键安装和检查翻译更新。
 
@@ -12,7 +12,7 @@
 ## Windows 安装要求
 
 - Windows x64
-- Freebuff 桌面版 **0.0.196.0、0.0.198.0、0.0.200.0、0.0.201.0、0.0.202.0、0.0.203.0、0.0.204.0、0.0.205.0、0.0.206.0、0.0.208.0 或 0.0.209.0**
+- Freebuff 桌面版 **0.0.196.0、0.0.198.0、0.0.200.0、0.0.201.0、0.0.202.0、0.0.203.0、0.0.204.0、0.0.205.0、0.0.206.0、0.0.208.0、0.0.209.0 或 0.0.210.0**
 
 ## 三步安装
 
@@ -36,16 +36,16 @@ Freebuff 更新后，先退出 Freebuff，再双击 **检查更新.cmd**。助�
 
 | 项目 | 当前版本 |
 | --- | --- |
-| 安装器 / 更新助手 | **0.11.9** |
-| 翻译库 | **0.10.12** |
-| 当前明确支持的应用 | **Freebuff 0.0.196.0 / 0.0.198.0 / 0.0.200.0 / 0.0.201.0 / 0.0.202.0 / 0.0.203.0 / 0.0.204.0 / 0.0.205.0 / 0.0.206.0 / 0.0.208.0 / 0.0.209.0，Windows x64** |
+| 安装器 / 更新助手 | **0.11.12** |
+| 翻译库 | **0.10.13** |
+| 当前明确支持的应用 | **Freebuff 0.0.196.0 / 0.0.198.0 / 0.0.200.0 / 0.0.201.0 / 0.0.202.0 / 0.0.203.0 / 0.0.204.0 / 0.0.205.0 / 0.0.206.0 / 0.0.208.0 / 0.0.209.0 / 0.0.210.0，Windows x64** |
 
 发行页的汉化安装包含所需文件。检查更新时，助手会按需下载和校验新版安装器或翻译库。
 
 ## macOS 安装
 
-- 适配 Freebuff **0.0.208**，需要 Python 3。Apple 芯片与 Intel 版共用同一套脚本。
-- [下载 macOS 汉化安装包](https://github.com/Kfowever/freebuff-zh-patch/releases/download/v0.11.14/Freebuff-macOS-0.0.208.zip) · [安装与恢复说明](docs/macos.md)
+- 适配 Freebuff **0.0.208、0.0.210**，需要 Python 3。Apple 芯片与 Intel 版共用同一套脚本。
+- [下载 macOS 汉化安装包](https://github.com/Kfowever/freebuff-zh-patch/releases/download/v0.11.15/Freebuff-macOS-0.0.210.zip) · [安装与恢复说明](translation/docs/macos.md)
 
 ## 备份与隐私
 
@@ -53,7 +53,7 @@ Freebuff 更新后，先退出 Freebuff，再双击 **检查更新.cmd**。助�
 
 Windows 更新助手会向本项目 GitHub 获取清单与补丁。共用的界面译文脚本不联网，不上传账号、项目或聊天数据。品牌、模型、代码、路径及用户内容保留原文。
 
-[高级用法与发布维护](docs/installation.md) · [贡献译文](CONTRIBUTING.md) · [开发验证](tests/README.md) · [MIT 许可证](LICENSE)
+[高级用法与发布维护](translation/docs/installation.md) · [贡献译文](.github/CONTRIBUTING.md) · [开发验证](translation/tests/README.md) · [MIT 许可证](LICENSE)
 
 Unofficial Freebuff Chinese localization / Simplified Chinese language pack for Windows and macOS. Freebuff 及其商标、软件版权归各自权利人所有。
 

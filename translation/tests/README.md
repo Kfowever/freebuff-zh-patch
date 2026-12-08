@@ -1,8 +1,8 @@
 # 开发验证
 
-运行 `python3 tests/macos-installer.py` 可在临时应用副本中检查 macOS 安装与恢复。测试模拟签名与应用退出，覆盖签名失败、替换失败、升级保护和重复安装。
+以下命令均从仓库的 `translation` 目录执行。运行 `python3 tests/macos-installer.py` 可在临时应用副本中检查 macOS 安装与恢复。测试模拟签名与应用退出，覆盖签名失败、替换失败、升级保护和重复安装。
 
-在仓库根目录执行：
+Windows 回归命令如下。
 
 ```powershell
 node tests/static-translation.cjs

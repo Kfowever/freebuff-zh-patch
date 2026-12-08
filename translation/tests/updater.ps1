@@ -28,12 +28,12 @@ function Zip-Directory([string]$Directory, [string]$Archive) {
 }
 $catalog = Read-ZhJson (Join-Path $PackageDir 'compatibility.json')
 Test-ZhCatalog $catalog
-Assert ((Select-ZhLibrary $catalog '0.0.196.0').version -eq '0.10.12') 'exact compatible library selected'
-Assert ((Select-ZhLibrary $catalog '0.0.209.0').version -eq '0.10.12') 'Freebuff 0.0.209 receives the new translation library'
+Assert ((Select-ZhLibrary $catalog '0.0.196.0').version -eq '0.10.13') 'exact compatible library selected'
+Assert ((Select-ZhLibrary $catalog '0.0.210.0').version -eq '0.10.13') 'Freebuff 0.0.210 receives the new translation library'
 Assert (@(Select-ZhLibrary $catalog '0.0.207.0').Count -eq 0) 'unverified Freebuff 0.0.207 is not treated as compatible'
 Assert (@(Select-ZhLibrary $catalog '0.0.197.0').Count -eq 0) 'nearby app version is not treated as compatible'
-$two=Clone $catalog; $next=Clone $two.libraries[0];$next.version='0.10.13';$two.libraries=@($two.libraries)+@($next)
-Assert ((Select-ZhLibrary $two '0.0.196.0').version -eq '0.10.13') 'newest library wins within exact compatible versions'
+$two=Clone $catalog; $next=Clone $two.libraries[0];$next.version='0.10.14';$two.libraries=@($two.libraries)+@($next)
+Assert ((Select-ZhLibrary $two '0.0.196.0').version -eq '0.10.14') 'newest library wins within exact compatible versions'
 $duplicate=Clone $catalog;$duplicate.libraries=@($duplicate.libraries)+@($duplicate.libraries[0]);Reject {Test-ZhCatalog $duplicate} 'duplicate versions rejected'
 foreach($url in @('http://github.com/Kfowever/freebuff-zh-patch/releases/download/v1/a.zip','https://github.com/Other/repo/releases/download/v1/a.zip','https://github.com.evil.test/Kfowever/freebuff-zh-patch/releases/download/v1/a.zip','https://user@github.com/Kfowever/freebuff-zh-patch/releases/download/v1/a.zip')) {
     $bad=Clone $catalog.installer;$bad.url=$url;Reject {Assert-ZhAsset $bad} "untrusted asset rejected: $url"
@@ -49,11 +49,15 @@ $source=Join-Path $TestRoot 'installer source & 中文'
 $publicDir = Join-Path (Split-Path -Parent $PackageDir) '用户下载'
 $publicZip = @(Get-ChildItem -LiteralPath $publicDir -File -Filter 'Freebuff-Setup-*.zip')
 if ($publicZip.Count -ne 1) { throw 'Expected one offline installer in the package output.' }
-$bundle = Join-Path $TestRoot 'bundle'
-Expand-Archive -LiteralPath $publicZip[0].FullName -DestinationPath $bundle
+$bundleRoot = Join-Path $TestRoot 'bundle'
+Expand-Archive -LiteralPath $publicZip[0].FullName -DestinationPath $bundleRoot
+Assert (@(Compare-Object (Get-ZhInstallerRootFiles) @(Get-ChildItem -LiteralPath $bundleRoot -File | ForEach-Object Name)).Count -eq 0) 'offline ZIP root contains only user entry points and documents'
+$bundle = Join-Path $bundleRoot 'translation'
 $metadata = Test-ZhInstaller $bundle $catalog.installer.version
 Assert ((Get-ZhHash (Join-Path $bundle 'installer.json')) -ceq $catalog.installer.manifestSha256) 'offline bundle preserves the published installer identity'
-foreach($name in @($metadata.files.PSObject.Properties|ForEach-Object{$_.Name})+'installer.json') { Copy-Item -LiteralPath (Join-Path $bundle $name) -Destination (Join-Path $source $name) }
+$installedBundle = Install-ZhCache $bundle (Join-Path $TestRoot 'bundle-state') 'installer' $metadata.version
+Assert ((Test-ZhInstaller $installedBundle).version -eq $metadata.version) 'nested offline installer is validated and cached'
+foreach($name in @($metadata.files.PSObject.Properties|ForEach-Object{$_.Name})+'installer.json') { Copy-Item -LiteralPath (Get-ZhInstallerFilePath $bundle $name) -Destination (Join-Path $source $name) }
 # Only this test copy receives an empty process inventory. Never stop the user's app.
 $enginePath=Join-Path $source 'FreebuffZhPatch.ps1'
 $text=[IO.File]::ReadAllText($enginePath)
@@ -107,12 +111,12 @@ $result=Check $app $state
 Assert ($result.state -eq 'Pending') "download while running is pending: $($result.message)"
 Assert ($result.message.Contains('再双击“检查更新.cmd”')) 'pending status explains how to apply manually'
 Assert ((Snapshot $app) -eq $before) 'pending update does not modify the app'
-Assert (Test-Path -LiteralPath (Join-Path $state 'libraries\0.10.12\library.json')) 'library downloaded and verified before pending status'
+Assert (Test-Path -LiteralPath (Join-Path $state 'libraries\0.10.13\library.json')) 'library downloaded and verified before pending status'
 & $module {$script:TestRunning=$false}
 $result=Check $app $state
 Assert ($result.state -eq 'Applied') "exit then apply: $($result.message)"
 $installed=Read-ZhJson (Join-Path $state 'manifest.json')
-Assert ($installed.InstallerVersion -eq $catalog.installer.version -and $installed.PatchVersion -eq '0.10.12') 'installer and library versions are independent'
+Assert ($installed.InstallerVersion -eq $catalog.installer.version -and $installed.PatchVersion -eq '0.10.13') 'installer and library versions are independent'
 $after=Snapshot $app;$result=Check $app $state
 Assert ($result.state -eq 'Current') "idempotent current status: $($result.message)"
 Assert ((Snapshot $app) -eq $after) 'current check leaves installed files unchanged'
@@ -121,7 +125,7 @@ foreach ($entry in $olderCatalog.libraries) { $entry.appVersions = @('0.0.197.0'
 Write-ZhJson $olderCatalog (Join-Path $state 'catalog.json')
 Write-ZhJson $catalog (Join-Path $state 'catalog.bundled.json')
 $result = Invoke-ZhCheck $source $app $state -Offline
-Assert ($result.state -eq 'Current' -and $result.libraryVersion -eq '0.10.12') 'bundled compatible library wins when older catalog has no match'
+Assert ($result.state -eq 'Current' -and $result.libraryVersion -eq '0.10.13') 'bundled compatible library wins when older catalog has no match'
 Write-ZhJson $catalog (Join-Path $state 'catalog.json')
 $held=[IO.File]::Open((Join-Path $state 'assistant-update.lock'),[IO.FileMode]::OpenOrCreate,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
 try{$result=Check $app $state;Assert ($result.state -eq 'Busy') 'concurrent check is rejected'}finally{$held.Dispose()}
@@ -163,18 +167,18 @@ $asset=Clone $catalog.libraries[0];$asset.manifestSha256='0'*64
 Reject {Get-ZhPackage $asset $state 'library' $PackageDir} 'catalog content pin rejects a same-version cache mismatch'
 
 # A higher local compatible library must never be downgraded by an older catalog.
-$newLibrary=Join-Path $state 'libraries\0.10.13'
-Copy-Item -LiteralPath (Join-Path $state 'libraries\0.10.12') -Destination $newLibrary -Recurse
-$newMetadata=Read-ZhJson (Join-Path $newLibrary 'library.json');$newMetadata.version='0.10.13'
+$newLibrary=Join-Path $state 'libraries\0.10.14'
+Copy-Item -LiteralPath (Join-Path $state 'libraries\0.10.13') -Destination $newLibrary -Recurse
+$newMetadata=Read-ZhJson (Join-Path $newLibrary 'library.json');$newMetadata.version='0.10.14'
 $runtime=Join-Path $newLibrary 'freebuff-zh-cn.js'
-[IO.File]::WriteAllText($runtime,[IO.File]::ReadAllText($runtime).Replace("PATCH_VERSION = '0.10.12'","PATCH_VERSION = '0.10.13'"),$utf8)
+[IO.File]::WriteAllText($runtime,[IO.File]::ReadAllText($runtime).Replace("PATCH_VERSION = '0.10.13'","PATCH_VERSION = '0.10.14'"),$utf8)
 $newMetadata.files.'freebuff-zh-cn.js'=Get-ZhHash $runtime;Write-ZhJson $newMetadata (Join-Path $newLibrary 'library.json')
 Copy-Item -LiteralPath $runtime -Destination (Join-Path $app 'resources\orchestrator\ui\assets\freebuff-zh-cn.js') -Force
-$index=Join-Path $app 'resources\orchestrator\ui\index.html';[IO.File]::WriteAllText($index,[IO.File]::ReadAllText($index).Replace('0.10.12','0.10.13'),$utf8)
-$installed.PatchVersion='0.10.13';$installed.PatchedAssetHash=Get-ZhHash $runtime;$installed.PatchedIndexHash=Get-ZhHash $index
+$index=Join-Path $app 'resources\orchestrator\ui\index.html';[IO.File]::WriteAllText($index,[IO.File]::ReadAllText($index).Replace('0.10.13','0.10.14'),$utf8)
+$installed.PatchVersion='0.10.14';$installed.PatchedAssetHash=Get-ZhHash $runtime;$installed.PatchedIndexHash=Get-ZhHash $index
 Write-ZhJson $installed (Join-Path $state 'manifest.json')
 $newSnapshot=Snapshot $app;$result=Check $app $state
-Assert ($result.state -eq 'Current' -and $result.libraryVersion -eq '0.10.13') 'older catalog does not downgrade a newer local library'
+Assert ($result.state -eq 'Current' -and $result.libraryVersion -eq '0.10.14') 'older catalog does not downgrade a newer local library'
 Assert ((Snapshot $app) -eq $newSnapshot) 'no downgrade file writes'
 
 # Exercise real main-script self-update handoff with a harmless staged child.
@@ -251,6 +255,7 @@ $result=Invoke-ZhCheck $source $networkApp $networkState
 Assert ($result.state -eq 'Applied' -and $result.catalogFresh) "online catalog and ZIP path applies: $($result.message)"
 $requests=@(& $module {$script:Requests.ToArray()})
 Assert (@($requests|Where-Object {$_ -like 'https://raw.githubusercontent.com/*'}).Count -eq 2) 'public catalog and signature requested'
+Assert ($requests -ccontains 'https://raw.githubusercontent.com/Kfowever/freebuff-zh-patch/main/translation/compatibility.json') 'public catalog is requested at the new path'
 Assert (@($requests|Where-Object {$_ -like 'https://github.com/*/releases/download/*'}).Count -eq 1) 'one pinned release asset request'
 $networkAfter=Snapshot $networkApp
 & $module {$script:Transport='offline'}

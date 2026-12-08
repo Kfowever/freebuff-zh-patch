@@ -37,14 +37,15 @@ $reuseInstaller = $null -ne $previous -and $previous.installer.version -ceq $ins
 if ($reuseInstaller -and $ReleaseVersion -ceq $installerVersion) {
     throw '沿用已发布的安装器时，请用 -ReleaseVersion 指定新的发行版号。'
 }
-if (-not $OutputDir) { $OutputDir = [IO.Path]::GetFullPath((Join-Path $repo ("..\release-" + $ReleaseVersion))) }
+if (-not $OutputDir) { $OutputDir = [IO.Path]::GetFullPath((Join-Path $repo ("..\..\release-" + $ReleaseVersion))) }
 [IO.Directory]::CreateDirectory($OutputDir) | Out-Null
 $updatesTag = "updates-v$ReleaseVersion"
 $updatesDir = Join-Path $OutputDir '自动更新'
 $publicDir = Join-Path $OutputDir '用户下载'
 [IO.Directory]::CreateDirectory($updatesDir) | Out-Null
 [IO.Directory]::CreateDirectory($publicDir) | Out-Null
-$installerFiles = @('FreebuffZhSetup.ps1','FreebuffZhAssistant.psm1','FreebuffZhPatch.ps1','安装.cmd','恢复英文.cmd','检查更新.cmd','查看状态.cmd','README.md','LICENSE')
+$rootFiles = @(Get-ZhInstallerRootFiles)
+$installerFiles = @('FreebuffZhSetup.ps1','FreebuffZhAssistant.psm1','FreebuffZhPatch.ps1') + $rootFiles
 function Make-Zip([string]$Name, $Files, [string]$Directory = $updatesDir, [string]$Tag = $updatesTag) {
     $archive = Join-Path $Directory $Name
     if (Test-Path -LiteralPath $archive) { throw "请使用新的输出目录，避免覆盖已有安装包：$archive" }
@@ -65,7 +66,7 @@ try {
         $installerRoot = Get-ZhPackage $installerAsset $stage 'installer' $InstallerDirectory -Offline:([bool]$InstallerDirectory)
         $metadata = Test-ZhInstaller $installerRoot $installerVersion
         foreach ($name in $installerFiles | Where-Object { $_ -cne 'README.md' }) {
-            if ($metadata.files.PSObject.Properties[$name].Value -ine (Get-ZhHash (Join-Path $repo $name))) {
+            if ($metadata.files.PSObject.Properties[$name].Value -ine (Get-ZhHash (Get-ZhInstallerFilePath $repo $name))) {
                 throw "安装器文件 $name 已更改，请先递增安装器版本。"
             }
         }
@@ -73,10 +74,10 @@ try {
         $installerEntries = @($names | ForEach-Object { [PSCustomObject]@{Name=$_;Source=(Join-Path $installerRoot $_)} })
     } else {
         $hashes = [ordered]@{}
-        foreach ($name in $installerFiles) { $hashes[$name] = Get-ZhHash (Join-Path $repo $name) }
+        foreach ($name in $installerFiles) { $hashes[$name] = Get-ZhHash (Get-ZhInstallerFilePath $repo $name) }
         Write-ZhJson ([ordered]@{schemaVersion=1;version=$installerVersion;files=$hashes}) (Join-Path $repo 'installer.json')
         [void](Test-ZhInstaller $repo)
-        $installerEntries = @($installerFiles + 'installer.json' | ForEach-Object { [PSCustomObject]@{Name=$_;Source=(Join-Path $repo $_)} })
+        $installerEntries = @($installerFiles + 'installer.json' | ForEach-Object { [PSCustomObject]@{Name=$_;Source=(Get-ZhInstallerFilePath $repo $_)} })
         $installerAsset = Make-Zip "Freebuff-Zh-Installer-$installerVersion.zip" $installerEntries
         $installerAsset | Add-Member NoteProperty version $installerVersion
         $installerAsset | Add-Member NoteProperty manifestSha256 (Get-ZhHash (Join-Path $repo 'installer.json'))
@@ -98,7 +99,10 @@ try {
     Write-ZhJson $catalog (Join-Path $updatesDir 'compatibility.json')
     $signature = [Convert]::ToBase64String($signer.SignData([IO.File]::ReadAllBytes((Join-Path $repo 'compatibility.json')),'SHA256'))
     foreach ($directory in @($repo,$updatesDir)) { [IO.File]::WriteAllText((Join-Path $directory 'compatibility.json.sig'),$signature,[Text.Encoding]::ASCII) }
-    $offlineEntries = @($installerEntries) + @('compatibility.json','compatibility.json.sig' | ForEach-Object { [PSCustomObject]@{Name=$_;Source=(Join-Path $repo $_)} }) + @($libraryEntries | ForEach-Object { [PSCustomObject]@{Name=('library/' + $_.Name);Source=$_.Source} })
+    $offlineEntries = @($installerEntries | ForEach-Object {
+        $name = if ($rootFiles -ccontains $_.Name) { $_.Name } else { 'translation/' + $_.Name }
+        [PSCustomObject]@{Name=$name;Source=$_.Source}
+    }) + @('compatibility.json','compatibility.json.sig' | ForEach-Object { [PSCustomObject]@{Name=('translation/' + $_);Source=(Join-Path $repo $_)} }) + @($libraryEntries | ForEach-Object { [PSCustomObject]@{Name=('translation/library/' + $_.Name);Source=$_.Source} })
     $offlineAsset = Make-Zip "Freebuff-Setup-$ReleaseVersion.zip" $offlineEntries $publicDir "v$ReleaseVersion"
     $notes = "适用于 **Freebuff $($library.appVersions -join ' / ') / Windows x64**。`n`n**[点击下载汉化安装包]($($offlineAsset.url))** → 全部解压 → 双击 **安装.cmd**。`n`n下方 Source code 是源码，无需下载。`n`nSHA-256：``$($offlineAsset.sha256)```n"
     [IO.File]::WriteAllText((Join-Path $OutputDir 'release-notes.md'),$notes,(New-Object Text.UTF8Encoding($false)))

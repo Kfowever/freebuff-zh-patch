@@ -19,6 +19,11 @@ vm.runInThisContext(fs.readFileSync(patchPath, 'utf8'), { filename: patchPath })
 const translate = global.__FREEBUFF_ZH_PATCH__.translate
 
 const cases = [
+  ['Freebuff: One free AI for everything', 'Freebuff：满足各种需求的免费 AI'],
+  ['New chat in a new project', '在新项目中新建聊天'],
+  ['Top-up amount: US$25 for 500 hours', '充值金额：US$25 可购买 500 小时额度'],
+  ['Top-up amount: $8.50 for 1 hour', '充值金额：$8.50 可购买 1 小时额度'],
+  ['Sticker pack, $5 gift card, 25,000 XP', '贴纸包、$5 礼品卡，25,000 经验值'],
   ['Chats that finish', '聊天完成时'],
   ['Questions from Freebuff', 'Freebuff 提问时'],
   ['Silence my phone while I’m at my computer', '使用电脑时静音手机通知'],

@@ -6,11 +6,101 @@ param(
     [string]$StateDir = '',
     [string]$CatalogPath = '',
     [switch]$Interactive,
-    [switch]$Offline
+    [switch]$Offline,
+    [switch]$ConsoleProgress
 )
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = New-Object Text.UTF8Encoding($false)
+
+function Invoke-ZhConsoleSetup([string]$SetupPath, $Parameters, [string]$Label) {
+    $arguments = @('-NoLogo','-NoProfile','-ExecutionPolicy','Bypass','-File',$SetupPath)
+    foreach ($entry in $Parameters.GetEnumerator()) {
+        if ($entry.Key -eq 'ConsoleProgress') { continue }
+        if ($entry.Value -is [Management.Automation.SwitchParameter] -or $entry.Value -is [bool]) {
+            if ($entry.Value) { $arguments += '-' + $entry.Key }
+        } else {
+            $arguments += @(('-' + $entry.Key), [string]$entry.Value)
+        }
+    }
+    $start = New-Object Diagnostics.ProcessStartInfo
+    $start.FileName = Join-Path $PSHOME 'powershell.exe'
+    # Windows PowerShell 5.1 takes a single native command line. Escape quotes
+    # and backslashes so paths and option values survive the child process.
+    $start.Arguments = ($arguments | ForEach-Object {
+        '"' + ($_ -replace '(\\*)"', '$1$1\"' -replace '(\\+)$', '$1$1') + '"'
+    }) -join ' '
+    $start.UseShellExecute = $false
+    $start.RedirectStandardOutput = $true
+    $start.RedirectStandardError = $true
+    $start.StandardOutputEncoding = [Console]::OutputEncoding
+    $start.StandardErrorEncoding = [Console]::OutputEncoding
+
+    $animate = -not [Console]::IsOutputRedirected
+    $visible = $false
+    $clearLine = "`r" + (' ' * ($Label.Length * 2 + 2)) + "`r"
+    $frames = '-\|/'
+    $frame = 0
+    if ($animate) {
+        [Console]::Write("$Label $($frames[$frame])")
+        $visible = $true
+    } else {
+        [Console]::WriteLine($Label)
+    }
+    $child = $null
+    try {
+        $child = [Diagnostics.Process]::Start($start)
+        $channels = @(
+            [PSCustomObject]@{ Reader=$child.StandardOutput; Writer=[Console]::Out; Task=$child.StandardOutput.ReadLineAsync() }
+            [PSCustomObject]@{ Reader=$child.StandardError; Writer=[Console]::Error; Task=$child.StandardError.ReadLineAsync() }
+        )
+        while ($true) {
+            foreach ($channel in $channels) {
+                while ($null -ne $channel.Task -and $channel.Task.IsCompleted) {
+                    $line = $channel.Task.GetAwaiter().GetResult()
+                    if ($null -eq $line) {
+                        $channel.Task = $null
+                        break
+                    }
+                    if ($visible) {
+                        [Console]::Write($clearLine)
+                        $visible = $false
+                    }
+                    $channel.Writer.WriteLine($line)
+                    $channel.Task = $channel.Reader.ReadLineAsync()
+                }
+            }
+            if ($child.HasExited -and $null -eq $channels[0].Task -and $null -eq $channels[1].Task) { break }
+            if ($animate -and -not $child.HasExited) {
+                $frame = ($frame + 1) % $frames.Length
+                [Console]::Write("`r$Label $($frames[$frame])")
+                $visible = $true
+            }
+            Start-Sleep -Milliseconds 110
+        }
+        return $child.ExitCode
+    } finally {
+        if ($visible) { [Console]::Write($clearLine) }
+        if ($null -ne $child) { $child.Dispose() }
+    }
+}
+
+if ($ConsoleProgress) {
+    $label = @{
+        Install = '正在安装汉化'
+        Restore = '正在还原英文'
+        Check   = '正在检查更新'
+        Status  = '正在查看状态'
+        Disable = '正在关闭自动更新'
+        Watch   = '正在清理旧更新助手'
+    }[$Action]
+    try { exit (Invoke-ZhConsoleSetup $PSCommandPath $PSBoundParameters $label) }
+    catch {
+        Write-Host ("操作未完成：" + $_.Exception.Message) -ForegroundColor Red
+        exit 1
+    }
+}
+
 Import-Module (Join-Path $PSScriptRoot 'FreebuffZhAssistant.psm1') -Force -DisableNameChecking
 
 $exitCode = 0

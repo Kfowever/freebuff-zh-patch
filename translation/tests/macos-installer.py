@@ -11,6 +11,7 @@ import plistlib
 import shutil
 import subprocess
 import tempfile
+from threading import Event
 import unittest
 from unittest.mock import patch
 
@@ -181,7 +182,7 @@ class MacInstallerTest(unittest.TestCase):
         self.assert_installed()
 
     def test_update_while_preparing_install_leaves_updated_app(self):
-        self.quit.side_effect = lambda app: self.make_stock(app, "0.0.209", b"new version")
+        self.quit.side_effect = lambda app, report: self.make_stock(app, "0.0.209", b"new version")
         with self.assertRaisesRegex(installer.PatchError, "文件已变化"):
             self.run_action("install")
         self.assertEqual((self.app / installer.ASAR).read_bytes(), b"new version")
@@ -238,16 +239,39 @@ class MacInstallerTest(unittest.TestCase):
         self.run_action("restore")
         self.assert_stock()
 
-    def test_pr_profile_preserves_byte_lengths(self):
-        profile = ROOT / "library/profiles/0.0.208.0-mac.json"
-        info = json.loads(profile.read_text(encoding="utf-8"))
-        asar = self.root / "app.asar"
-        asar.write_bytes("\n".join(info[f"{prefix}OriginalText"] for prefix in ("startup", "hosted")).encode())
-        installer.apply_patch(asar, profile, "0.0.208.0")
-        self.assertEqual(
-            asar.read_bytes(),
-            "\n".join(info[f"{prefix}LocalizedText"] for prefix in ("startup", "hosted")).encode(),
-        )
+    def test_console_progress_rotates_and_clears_its_line(self):
+        full_rotation = Event()
+
+        class Terminal(io.StringIO):
+            def isatty(self):
+                return True
+
+            def write(self, text):
+                if text == "\r正在测试 /":
+                    full_rotation.set()
+                return super().write(text)
+
+        terminal = Terminal()
+        with patch.dict(os.environ, {"TERM": "xterm"}), redirect_stdout(terminal):
+            with installer.console_progress("正在测试") as report:
+                self.assertTrue(full_rotation.wait(3))
+                report("操作完成")
+        output = terminal.getvalue()
+        self.assertIn("\r正在测试 -\r正在测试 \\\r正在测试 |\r正在测试 /", output)
+        self.assertIn("\r\033[K操作完成\n", output)
+        self.assertTrue(output.endswith("\r\033[K"))
+
+    def test_mac_profiles_preserve_byte_lengths(self):
+        for profile in sorted((ROOT / "library/profiles").glob("*-mac.json")):
+            with self.subTest(profile=profile.name):
+                info = json.loads(profile.read_text(encoding="utf-8"))
+                asar = self.root / "app.asar"
+                asar.write_bytes("\n".join(info[f"{prefix}OriginalText"] for prefix in ("startup", "hosted")).encode())
+                installer.apply_patch(asar, profile, profile.stem.rsplit("-", 1)[0])
+                self.assertEqual(
+                    asar.read_bytes(),
+                    "\n".join(info[f"{prefix}LocalizedText"] for prefix in ("startup", "hosted")).encode(),
+                )
 
 
 if __name__ == "__main__":

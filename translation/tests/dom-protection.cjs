@@ -683,4 +683,32 @@ for (const selector of [
   onMutation([{ type: 'characterData', target: text.childNodes[0] }])
   equal(text.textContent, 'Plan', 'companion preserves a question supplied by the agent')
 }
+{
+  const root = element('main')
+  const wallet = element('section', root, { id: 'wallet-cards' })
+  const cards = element('h2', wallet, { 'aria-label': 'About Cards' })
+  cards.textContent = 'Cards'
+  wallet.childNodes.push(cards)
+  const skillActions = element('div', root, { class: 'settings-installed-skill-actions' })
+  const edit = element('button', skillActions, { 'aria-label': 'Edit my-skill' })
+  skillActions.childNodes.push(edit)
+  const skillInfo = element('div', root, { class: 'settings-installed-skill-info' })
+  skillInfo.textContent = 'Suggested workflows'
+  const rewards = element('div', root, { class: 'xp-earn' })
+  const post = element('button', rewards)
+  post.textContent = 'Post'
+  rewards.childNodes.push(post)
+  const unrelated = element('button', root, { 'aria-label': 'Edit my-skill' })
+  unrelated.textContent = 'Cards'
+  root.childNodes.push(wallet, skillActions, skillInfo, rewards, unrelated)
+  boot(root)
+  equal(cards.textContent, '支付卡', 'wallet title is localized')
+  equal(cards.getAttribute('aria-label'), '关于支付卡', 'wallet help label is localized')
+  equal(edit.getAttribute('aria-label'), '编辑 my-skill', 'skill edit label keeps the skill name')
+  equal(skillInfo.textContent, 'Suggested workflows', 'user-provided skill text is preserved')
+  equal(post.textContent, '发布', 'reward task button is localized')
+  equal(unrelated.textContent, 'Cards', 'unrelated cards label is preserved')
+  equal(unrelated.getAttribute('aria-label'), 'Edit my-skill', 'unrelated edit label is preserved')
+}
+
 console.log(`PASS: ${assertions} DOM protection assertions (DOM doubles)`)

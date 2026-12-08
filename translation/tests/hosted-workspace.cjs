@@ -47,7 +47,7 @@ for(const [url,top,expected]of [['https://freebuff.com/workspace',true,1],['http
   assert.equal(shown.options, unrelated)
   assertions += 13
 }
-for (const version of ['0.0.208.0', '0.0.209.0']) {
+for (const version of ['0.0.208.0', '0.0.209.0', '0.0.210.0']) {
   const profile = JSON.parse(fs.readFileSync(path.join(__dirname, `../library/profiles/${version}.json`), 'utf8'))
   assert.equal(profile.appVersion, version)
   for (const key of ['startup', 'hosted']) {

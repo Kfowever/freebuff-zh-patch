@@ -1,7 +1,9 @@
 """Install and restore Freebuff's shared translation library on macOS."""
 
 import argparse
+from contextlib import contextmanager
 import hashlib
+from itertools import cycle
 import json
 import os
 from pathlib import Path
@@ -11,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from threading import Event, Lock, Thread
 import time
 
 
@@ -26,6 +29,45 @@ class PatchError(Exception):
 
 class RollbackError(PatchError):
     pass
+
+
+@contextmanager
+def console_progress(label):
+    output = sys.stdout
+    if not output.isatty() or os.environ.get("TERM") == "dumb":
+        print(label, flush=True)
+        yield print
+        return
+
+    finished = Event()
+    line_lock = Lock()
+    frames = cycle("-\\|/")
+    clear_line = "\r\033[K"
+
+    def show():
+        output.write(f"\r{label} {next(frames)}")
+        output.flush()
+
+    def animate():
+        while not finished.wait(0.11):
+            with line_lock:
+                show()
+
+    def report(message):
+        with line_lock:
+            output.write(clear_line)
+            print(message, file=output, flush=True)
+
+    show()
+    timer = Thread(target=animate)
+    timer.start()
+    try:
+        yield report
+    finally:
+        finished.set()
+        timer.join()
+        output.write(clear_line)
+        output.flush()
 
 
 def command(*args):
@@ -65,7 +107,7 @@ def read_record(record, version):
     return info if isinstance(info, dict) and info.get("appVersion") == version else {}
 
 
-def quit_app(app):
+def quit_app(app, report):
     executable = str(app / "Contents/MacOS/Freebuff")
     pattern = "^" + re.sub(r"([.\\^$*+?{}\[\]|()])", r"\\\1", executable) + "([[:space:]]|$)"
 
@@ -77,7 +119,7 @@ def quit_app(app):
 
     if not running():
         return
-    print("正在退出 Freebuff…")
+    report("正在退出 Freebuff…")
     try:
         command("osascript", "-e", "on run argv\nset appPath to item 1 of argv\n"
                 "tell application appPath to quit\nend run", str(app))
@@ -137,7 +179,7 @@ def replace_installation(app, app_work, record, state_work):
         raise
 
 
-def change_installation(action, app, state, record, library, version, current, info):
+def change_installation(action, app, state, record, library, version, current, info, report):
     installed = current == info.get("patched")
     if action == "restore" and not installed:
         raise PatchError("当前 Freebuff 与汉化记录不匹配，已停止恢复。")
@@ -152,7 +194,7 @@ def change_installation(action, app, state, record, library, version, current, i
         if not installed and current["asset"] is not None:
             raise PatchError("当前应用已有未知汉化记录。请用同版本的官方应用覆盖安装后再试。")
         if installed and current["asset"] == file_hash(asset):
-            print("当前 Freebuff 已安装此版汉化。")
+            report("当前 Freebuff 已安装此版汉化。")
             return
 
     source = record / "original.app" if installed else app
@@ -191,7 +233,7 @@ def change_installation(action, app, state, record, library, version, current, i
         else:
             verify_signature(staged)
 
-        quit_app(app)
+        quit_app(app, report)
         if fingerprint(app) != current:
             raise PatchError("Freebuff 文件已变化，已停止操作。请重新运行。")
         replace_installation(app, app_work, record, state_work)
@@ -205,15 +247,25 @@ def change_installation(action, app, state, record, library, version, current, i
                 shutil.rmtree(state_work, ignore_errors=True)
 
     if action == "install":
-        print("汉化完成。请重新打开 Freebuff。")
+        report("汉化完成。请重新打开 Freebuff。")
     else:
-        print("已恢复原版 Freebuff，可重新打开。")
+        report("已恢复原版 Freebuff，可重新打开。")
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Freebuff 汉化助手 · macOS")
     parser.add_argument("action", choices=("install", "restore", "status"), nargs="?", default="install")
-    action = parser.parse_args(argv).action
+    parser.add_argument("--console-progress", action="store_true")
+    args = parser.parse_args(argv)
+    if args.console_progress:
+        label = {"install": "正在安装汉化", "restore": "正在还原英文", "status": "正在查看状态"}[args.action]
+        with console_progress(label) as report:
+            run(args.action, report)
+    else:
+        run(args.action, print)
+
+
+def run(action, report):
     if sys.platform != "darwin":
         raise PatchError("此安装脚本仅供 macOS 使用。")
     app = Path(os.environ.get("FREEBUFF_APP", "/Applications/Freebuff.app")).expanduser().resolve()
@@ -230,11 +282,11 @@ def main(argv=None):
         version = read_version(app)
         current = fingerprint(app)
         info = read_record(record, version)
-        print(f"Freebuff：{app}\n版本：{version}")
-        print("状态：已安装汉化" if current == info.get("patched") else
-              "状态：未找到与当前应用匹配的汉化记录")
+        report(f"Freebuff：{app}\n版本：{version}")
+        report("状态：已安装汉化" if current == info.get("patched") else
+               "状态：未找到与当前应用匹配的汉化记录")
         if not (library / "profiles" / f"{version}-mac.json").is_file():
-            print("当前版本尚无 macOS 适配文件。")
+            report("当前版本尚无 macOS 适配文件。")
         return
 
     state.mkdir(parents=True, exist_ok=True)
@@ -247,7 +299,7 @@ def main(argv=None):
         version = read_version(app)
         current = fingerprint(app)
         info = read_record(record, version)
-        change_installation(action, app, state, record, library, version, current, info)
+        change_installation(action, app, state, record, library, version, current, info, report)
     finally:
         lock.rmdir()
 

@@ -29,7 +29,7 @@ macOS 的 `.app` 带 Developer ID 签名和苹果公证。改动 `app.asar` 之�
 
 ## 用法
 
-需要 Python 3、对 Freebuff 安装位置的写权限，以及容纳完整备份和临时副本的磁盘空间。从包含汉化脚本和 `library/` 的仓库目录运行：
+需要 Python 3、对 Freebuff 安装位置的写权限，以及容纳完整备份和临时副本的磁盘空间。安装包全部解压后，双击 `安装.command`、`恢复英文.command` 或 `查看状态.command`。也可以进入源码或安装包中的 `translation` 目录，在终端运行以下命令。
 
 ```bash
 # 安装（默认）
@@ -63,8 +63,7 @@ FREEBUFF_STATE="$HOME/Library/Application Support/FreebuffZhPatch" \
 | --- | --- | --- |
 | 0.0.208 | Apple Silicon (arm64) | 初版脚本实测通过；当前修订已通过官方安装包的补丁检查和安装恢复模拟测试 |
 | 0.0.208 | Intel (x64) | 官方安装包的应用归档与 Apple Silicon 版相同，补丁检查通过，有待真机验证 |
-
-其他版本尚未生成 macOS profile。需要时按下面的做法补：把对应 Windows profile 的两个 `*OriginalText` 字段的 CRLF 换成 LF，重新计算译文长度使两者相等，存为 `<版本>-mac.json`。
+| 0.0.210 | Apple Silicon (arm64)、Intel (x64) | 两种官方包的应用归档相同，已验证补丁匹配及模拟安装、重装、恢复 |
 
 ## 新增一个 macOS profile
 

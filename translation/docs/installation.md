@@ -10,11 +10,13 @@
 
 ## 命令行
 
+从源码或新版安装包的根目录执行。
+
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\FreebuffZhSetup.ps1 -Action Install
-powershell -NoProfile -ExecutionPolicy Bypass -File .\FreebuffZhSetup.ps1 -Action Check
-powershell -NoProfile -ExecutionPolicy Bypass -File .\FreebuffZhSetup.ps1 -Action Status
-powershell -NoProfile -ExecutionPolicy Bypass -File .\FreebuffZhSetup.ps1 -Action Restore
+powershell -NoProfile -ExecutionPolicy Bypass -File .\translation\FreebuffZhSetup.ps1 -Action Install
+powershell -NoProfile -ExecutionPolicy Bypass -File .\translation\FreebuffZhSetup.ps1 -Action Check
+powershell -NoProfile -ExecutionPolicy Bypass -File .\translation\FreebuffZhSetup.ps1 -Action Status
+powershell -NoProfile -ExecutionPolicy Bypass -File .\translation\FreebuffZhSetup.ps1 -Action Restore
 ```
 
 `-AppDir` 指定安装位置，`-StateDir` 指定独立状态与备份目录；后续调用须使用同一状态目录。`-Interactive` 启用位置选择和状态窗口，`-Offline` 只使用本地兼容清单和缓存；缺少所需包时仍需先提供包。`-CatalogPath` 可显式选择本地兼容清单，同目录的匹配 ZIP 会优先读取并校验，用于离线维护和测试。日常用户无需这些参数。
@@ -24,13 +26,13 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\FreebuffZhSetup.ps1 -Actio
 如需在未列入兼容清单的版本上手动尝试，先退出 Freebuff，在解压后的安装包目录打开 PowerShell 并运行：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\FreebuffZhPatch.ps1 -Action Install -Force -Interactive
+powershell -NoProfile -ExecutionPolicy Bypass -File .\translation\FreebuffZhPatch.ps1 -Action Install -Force -Interactive
 ```
 
 版本不匹配时，输入 `y` 确认。文件结构、校验、备份和回滚检查照常执行。恢复英文时，在同一目录运行：
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\FreebuffZhPatch.ps1 -Action Restore -Interactive
+powershell -NoProfile -ExecutionPolicy Bypass -File .\translation\FreebuffZhPatch.ps1 -Action Restore -Interactive
 ```
 
 ## 版本与校验
@@ -42,12 +44,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\FreebuffZhPatch.ps1 -Actio
 
 更新助手仅接受本项目 GitHub Releases 的 HTTPS 包地址，验证下载大小、SHA-256、内部版本和文件哈希；解压仅允许规定文件，拒绝目录穿越、链接和重复条目。程序与库使用独立版本目录，校验后才提升为可用版本，保留旧目录。新版安装器通过检查后才会记录为当前版本。库不匹配、下载中断、校验错误、应用再次更新或备份链异常时，不写入不匹配补丁。
 
-兼容清单使用本项目的 HTTPS 主分支地址，不需要 GitHub 登录或令牌。无法联网时优先使用校验通过的缓存；未知版本与过期清单不能据此断言远端没有更新。当前版本较新时不自动降级。
+兼容清单使用本项目主分支的 `translation/compatibility.json`，无需 GitHub 登录。安装器 0.11.9 及更早版本使用旧地址，请下载新版安装包运行一次 `安装.cmd`。无法联网时优先使用校验通过的缓存。当前版本较新时不自动降级。
 
 ## 打包与发布
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\package.ps1 -ReleaseVersion 新发行版号 -OutputDir 新的输出目录 -SigningKey 私钥路径
+powershell -NoProfile -ExecutionPolicy Bypass -File translation\tools\package.ps1 -ReleaseVersion 新发行版号 -OutputDir 新的输出目录 -SigningKey 私钥路径
 ```
 
 发行版号、安装器版本和翻译库版本独立管理。仅更新翻译或适配数据时，递增翻译库版本并更新库内文件哈希，再用新的发行版号打包。工具按已签名的清单校验并复用原安装器，兼容清单继续引用原安装器的下载地址和哈希。可用 `-InstallerDirectory` 指定保存原安装器 ZIP 的目录以离线打包。
