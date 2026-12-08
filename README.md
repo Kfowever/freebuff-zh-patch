@@ -1,6 +1,6 @@
 # Freebuff 汉化助手 · Windows / macOS 简体中文
 
-[![最新版本](https://img.shields.io/github/v/release/Kfowever/freebuff-zh-patch)](https://github.com/Kfowever/freebuff-zh-patch/releases/latest)
+[![最新版本](docs/release-badge.svg)](https://github.com/Kfowever/freebuff-zh-patch/releases/latest)
 [![MIT 许可证](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![支持 Windows x64](https://img.shields.io/badge/Windows-x64-0078D4)](#windows-安装要求)
 [![macOS 0.0.208](https://img.shields.io/badge/macOS-0.0.208-8250DF)](#macos-安装)
