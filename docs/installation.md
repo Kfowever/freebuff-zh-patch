@@ -56,8 +56,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools\package.ps1 -ReleaseVe
 
 正式发行版上传 `用户下载` 中的单个 ZIP。将 `自动更新` 中本次生成的附件上传至 `updates-v发行版号` 预发布资源页，标题注明“无需手动下载”。根目录的 `release-notes.md` 包含简短说明和下载链接。
 
-发布新的正式版本时，同步 `docs/release-badge.svg` 中的标题和版本号，并在 GitHub README 上确认徽章显示正常。
-
 打包必须用 `-SigningKey 私钥路径` 或环境变量 `FREEBUFF_ZH_SIGNING_KEY` 提供与助手内置公钥对应的 RSA 私钥。私钥只保留在本地安全位置，不得提交；发布清单同时提供 `compatibility.json.sig`，主分支中的清单和签名需一起更新。签名针对文件原始 UTF-8 字节，发布时不得重新排版。
 
 清单与 ZIP 依次尝试官方线路、[ghfast](https://ghfast.top/)、[GH-Proxy](https://gh-proxy.com/docs/quick-start)。连接 8 秒无响应、读取停顿 5 秒、传输达到 8 秒后平均速度低于 16 KiB/s，或总传输超过 60 秒时，会中止该线路并尝试下一条；签名、大小或哈希不匹配也会继续尝试。清单无论来自哪条线路都必须通过内置公钥验证，ZIP 均按清单哈希验证。所有线路失败后使用已验证缓存，缓存也不足才提示失败；镜像仅收到公开文件 URL，不传递 GitHub 令牌或账号数据。
