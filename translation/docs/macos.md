@@ -64,6 +64,7 @@ FREEBUFF_STATE="$HOME/Library/Application Support/FreebuffZhPatch" \
 | 0.0.208 | Apple Silicon (arm64) | 初版脚本实测通过；当前修订已通过官方安装包的补丁检查和安装恢复模拟测试 |
 | 0.0.208 | Intel (x64) | 官方安装包的应用归档与 Apple Silicon 版相同，补丁检查通过，有待真机验证 |
 | 0.0.210 | Apple Silicon (arm64)、Intel (x64) | 两种官方包的应用归档相同，已验证补丁匹配及模拟安装、重装、恢复 |
+| 0.0.211 | Apple Silicon (arm64)、Intel (x64) | 两种官方包的应用归档相同，已验证补丁匹配及模拟安装、重装、恢复 |
 
 ## 新增一个 macOS profile
 

@@ -11,6 +11,30 @@
                   },
     "libraries":  [
                       {
+                          "fileName":  "Freebuff-Zh-Library-0.10.14.zip",
+                          "url":  "https://github.com/Kfowever/freebuff-zh-patch/releases/download/updates-v0.11.16/Freebuff-Zh-Library-0.10.14.zip",
+                          "sha256":  "685df910927abfb96240dfb6862b5136dcdc3ea51ec1543bc68ed84a96c04cbc",
+                          "size":  248901,
+                          "version":  "0.10.14",
+                          "manifestSha256":  "d7cd805f5a2ab073b5b51e5d8a3a69e8e2a5099135ec58bd39fd7c0c83656f3d",
+                          "minInstallerVersion":  "0.11.0",
+                          "appVersions":  [
+                                              "0.0.196.0",
+                                              "0.0.198.0",
+                                              "0.0.200.0",
+                                              "0.0.201.0",
+                                              "0.0.202.0",
+                                              "0.0.203.0",
+                                              "0.0.204.0",
+                                              "0.0.205.0",
+                                              "0.0.206.0",
+                                              "0.0.208.0",
+                                              "0.0.209.0",
+                                              "0.0.210.0",
+                                              "0.0.211.0"
+                                          ]
+                      },
+                      {
                           "fileName":  "Freebuff-Zh-Library-0.10.13.zip",
                           "url":  "https://github.com/Kfowever/freebuff-zh-patch/releases/download/updates-v0.11.15/Freebuff-Zh-Library-0.10.13.zip",
                           "sha256":  "ea73c82a837adafba05900210a38319f419f10eac2545387667a5e0e57e60a59",

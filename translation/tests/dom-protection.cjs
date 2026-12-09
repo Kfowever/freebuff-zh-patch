@@ -16,6 +16,7 @@ function element(tagName = 'div', parentElement = null, attributes = {}) {
         if (part === '#sheet #message') return this.attributes.id === 'message' && !!this.parentElement?.closest('#sheet')
         if (part.startsWith('#')) return this.attributes.id === part.slice(1)
         if (part.startsWith('.')) return (this.attributes.class ?? '').split(' ').includes(part.slice(1))
+        if (part === '[data-testid="wrapped-entry"]') return this.attributes['data-testid'] === 'wrapped-entry'
         if (part === '[data-freebuff-zh-ignore]') return this.hasAttribute('data-freebuff-zh-ignore')
         if (part === '[contenteditable]:not([contenteditable="false"])') {
           return this.hasAttribute('contenteditable') && this.attributes.contenteditable !== 'false'
@@ -709,6 +710,46 @@ for (const selector of [
   equal(post.textContent, '发布', 'reward task button is localized')
   equal(unrelated.textContent, 'Cards', 'unrelated cards label is preserved')
   equal(unrelated.getAttribute('aria-label'), 'Edit my-skill', 'unrelated edit label is preserved')
+}
+
+{
+  const root = element('main')
+  const banner = element('button', root, { class: 'workspace-wrapped-banner' })
+  const recapEntry = element('button', root, { 'data-testid': 'wrapped-entry' })
+  const wrap = element('section', root, { class: 'wrapped-card' })
+  const rank = element('b', wrap)
+  const active = element('p', wrap)
+  const theme = element('button', root, { class: 'appearance-preset', 'aria-label': 'Alpine preset' })
+  const preset = element('span', theme, { class: 'appearance-preset-label' })
+  const template = element('span', root, { class: 'template-card-name' })
+  const remixes = element('span', root, { class: 'template-tile-remixes' })
+  const message = element('article', root, { class: 'workspace-user-message', 'aria-label': 'Your message' })
+  for (const text of ['Your ', '2026', ' Wrapped']) {
+    banner.childNodes.push({ nodeType: 3, parentElement: banner, nodeValue: text })
+  }
+  for (const text of ['2026', ' Wrapped']) {
+    recapEntry.childNodes.push({ nodeType: 3, parentElement: recapEntry, nodeValue: text })
+  }
+  rank.textContent = 'Top 37%'
+  active.textContent = '3 active days'
+  preset.textContent = 'Alpine'
+  template.textContent = 'Landing page'
+  remixes.textContent = 'remixes'
+  message.textContent = 'Landing page'
+  wrap.childNodes.push(rank, active)
+  theme.childNodes.push(preset)
+  root.childNodes.push(banner, recapEntry, wrap, theme, template, remixes, message)
+  boot(root)
+  equal(banner.textContent, '2026 年度回顾', 'split annual recap heading keeps the year')
+  equal(recapEntry.textContent, '2026 年度回顾', 'usage page recap button keeps the year')
+  equal(rank.textContent, '前 37%', 'annual recap preserves the percentage')
+  equal(active.textContent, '活跃 3 天', 'annual recap preserves the day count')
+  equal(theme.getAttribute('aria-label'), '高山预设', 'preset accessibility label matches its translated name')
+  equal(preset.textContent, '高山', 'fixed preset name is translated in the picker')
+  equal(template.textContent, '产品落地页', 'official template name is translated in the picker')
+  equal(remixes.textContent, '次改编', 'template remix count suffix is translated')
+  equal(message.getAttribute('aria-label'), '你的消息', 'user message UI label is translated')
+  equal(message.textContent, 'Landing page', 'a source template name in user text remains unchanged')
 }
 
 console.log(`PASS: ${assertions} DOM protection assertions (DOM doubles)`)

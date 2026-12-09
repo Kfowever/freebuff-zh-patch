@@ -8,11 +8,122 @@
   'use strict'
 
   const PATCH_ID = 'freebuff-zh-cn'
-  const PATCH_VERSION = '0.10.13'
+  const PATCH_VERSION = '0.10.14'
   if (globalThis.__FREEBUFF_ZH_PATCH__?.id === PATCH_ID) return
 
   const exact = new Map(
     Object.entries({
+      // Freebuff 0.0.211
+      "Get Freebuff for your phone": "在手机上使用 Freebuff",
+      "More Freebuff": "更多 Freebuff",
+      "Try Buffy": "试试 Buffy",
+      "Orders dinner, books trips.": "帮你订晚餐、规划旅行。",
+      "Get Desktop": "获取桌面版",
+      "Your own folders and terminal.": "使用自己的文件夹和终端。",
+      "Code and chat on your phone.": "在手机上编写代码、与智能体聊天。",
+      "Active chats": "进行中的聊天",
+      "All caught up": "已全部处理完毕",
+      "Settled": "已完成",
+      "Buffy by Freebuff": "Freebuff 的 Buffy",
+      "Your 100% free, unlimited personal AI assistant": "完全免费、不限使用次数的个人 AI 助手",
+      "Archive project…": "归档项目…",
+      "searching": "正在搜索",
+      "Used less": "使用较少",
+      "Most people": "大多数人",
+      "Used more": "使用较多",
+      "12 AM": "凌晨 0 点",
+      "Noon": "中午 12 点",
+      "11 PM": "晚上 11 点",
+      "Copy picture": "复制图片",
+      "Look back at": "回顾",
+      "Your year in Freebuff": "你的 Freebuff 使用历程",
+      "Only you can see this": "仅你可见",
+      "Freebuff saved you": "Freebuff 为你节省了",
+      "You used Freebuff on": "今年你使用 Freebuff 共",
+      "days this year": "天",
+      "You build the most at": "你的高效时段是",
+      "You built with": "你使用了",
+      "tools this year": "种工具",
+      "You spent": "你花了",
+      "You used Freebuff more than": "你的使用量超过了",
+      "percent of people": "% 的用户",
+      "of all builders": "在所有开发者中",
+      "days of building": "天的开发时长",
+      "Claude Code, Codex, Cursor and Antigravity": "Claude Code、Codex、Cursor 和 Antigravity",
+      "Update available for the Antigravity CLI.": "Antigravity CLI 有可用更新。",
+      "Support us on Product Hunt": "去 Product Hunt 支持我们",
+      "Open Product Hunt": "前往 Product Hunt",
+      "One Product Hunt account per Freebuff account. Entering someone else’s username, or any other attempt to game this quest, forfeits all rewards and may get the account banned.": "每个 Freebuff 账号只能绑定一个 Product Hunt 账号。填写他人的用户名或以其他方式作弊完成此任务，将无法获得奖励，账号也可能被封禁。",
+      "Product Hunt username": "Product Hunt 用户名",
+      "Checking your comment": "正在检查评论",
+      "We couldn’t check your comment.": "无法检查你的评论。",
+      "Upvote and comment": "点赞并评论",
+      "We’re launching Buffy, a free and unlimited personal assistant, on Product Hunt": "我们正在 Product Hunt 发布 Buffy，一款免费且不限量的个人助理",
+      "Buffy is live on Product Hunt": "Buffy 已在 Product Hunt 上线",
+      "This artifact was deleted, or you no longer have access to it.": "此作品已删除，或你已无权访问。",
+      "What it’s for (optional)": "用途说明（选填）",
+      "Stop being a template": "取消模板",
+      "Send a message to start this chat, then browse here with the agent.": "发送消息以开始聊天，然后与智能体一起在此浏览网页。",
+      "Enter an address above, or ask the agent to open a page.": "在上方输入网址，或让智能体打开一个页面。",
+      "Open this chat in Freebuff Desktop to use its local browser.": "在 Freebuff 桌面版中打开此聊天，即可使用本地浏览器。",
+      "Low model with endless usage": "低强度模式，用量不限",
+      "Balanced model": "均衡模式",
+      "Slower model that thinks more": "速度较慢，但思考更深入",
+      "Powerful model with maximum reasoning": "强大模式，推理能力最强",
+      "Ultra model with subagents and speed": "Ultra 模式，支持子代理，速度更快",
+      "Too expensive": "太贵了",
+      "I didn't use it enough": "我用得不够多",
+      "Quality or reliability": "质量或可靠性",
+      "How heavy headings and page titles are drawn.": "设置标题和页面标题的字重。",
+      "Labels and buttons": "标签和按钮",
+      "The weight of emphasised text: buttons, tabs, row labels, selected items.": "设置强调文字的字重，包括按钮、标签页、行标签和选中项。",
+      "Tight sets letters slightly closer, as Inter is usually set.": "收紧字距，让字母稍微靠近一些，类似 Inter 的默认效果。",
+      "Could not save the address. Try again.": "无法保存地址，请重试。",
+      "Thank you": "谢谢",
+      "Could not claim it. Try again.": "无法领取，请重试。",
+      "Let’s get building.": "开始动手构建吧。",
+      "Google / AI search": "Google / AI 搜索",
+      "Somewhere else": "其他途径",
+      "PNG, JPEG, WebP, SVG or ICO": "PNG、JPEG、WebP、SVG 或 ICO",
+      "Enter your friend’s email address.": "请输入好友的电子邮箱地址。",
+      "Ask the project owner for access.": "请联系项目所有者获取访问权限。",
+      "Try again to open your project.": "请重试以打开项目。",
+      "Sign-in didn't load": "登录页面未能加载",
+      "Works with your apps": "可与你的应用集成",
+      "And thousands more, one click each.": "还有数千款应用，一键即可连接。",
+      "Is it free?": "免费吗？",
+      "Or continue on web": "或继续在网页上使用",
+      "How is this completely free?": "为什么完全免费？",
+      "Try Freebuff": "试用 Freebuff",
+      "An assistant that orders dinner, books trips and answers email, and texts you when it’s done.": "能帮你订晚餐、规划行程、回复邮件，并在完成后发短信通知你的个人助理。",
+      "A coding agent on your desktop, phone and terminal that writes, runs and tests your code.": "可在电脑、手机和终端上使用的编程智能体，帮你编写、运行和测试代码。",
+      "Ask anything and get an answer, or a doc, sheet or deck you can edit and share.": "你可以随时提问，也可以生成可编辑和分享的文档、表格或演示文稿。",
+      "Describe a site, watch it get built, and publish it free.": "描述你想要的网站，看着它自动建成，然后免费发布。",
+      "From Claude Code, Codex, Cursor or Antigravity": "从 Claude Code、Codex、Cursor 或 Antigravity 导入",
+      "Setup imported": "配置已导入",
+      "Import results": "导入结果",
+      "Choose items": "选择要导入的项目",
+      "No setup found": "未找到配置",
+      "Nothing to import": "没有可导入的内容",
+      "Batch limit reached": "已达到单次导入上限",
+      "The import was interrupted": "导入已中断",
+      "Invalid sign-in request": "登录请求无效",
+      "No project chats": "无所属项目的聊天",
+      "Loading artifacts…": "正在加载作品…",
+      "Loading artifacts": "正在加载作品…",
+      "Loading": "正在加载…",
+      "Disconnect": "断开连接",
+      "Hype guy, tries too hard": "热情十足，偶尔用力过猛",
+      "Nerdy know-it-all": "爱钻研的万事通",
+      "Overcommitted perfectionist": "把每件事都做到极致",
+      "Grumpy grandpa, soft inside": "嘴上严厉，心里柔软",
+      "Read the docs yet?": "看过文档了吗？",
+      "Let’s get it": "开工吧",
+      "Landing pages": "落地页",
+      "Stores": "商店",
+      "Portfolio": "作品集",
+      "Games": "游戏",
+      "Starters": "入门模板",
       // Freebuff 0.0.210
       "Suggested workflows": "推荐工作流",
       "Products": "产品",
@@ -6177,6 +6288,10 @@
   }
 
   const patterns = [
+    [/^(?:Your )?(\d{4}) Wrapped$/, '$1 年度回顾'],
+    [/^Your (\d{4}) in Freebuff$/, '你的 Freebuff $1 年度回顾'],
+    [/^([\d,]+) days in a row$/, '连续使用 $1 天'],
+    [/^Tool: (Any tool|Terminal commands|File changes|File edits|File writes|File reads|Other)$/, (_match, tool) => '工具：' + translateValue(tool)],
     [/^([\d,]+(?::[0-5]\d)?) left of ([\d,]+(?::[0-5]\d)?)$/, '剩余 $1 / $2'],
     [/^([\d,]+(?::[0-5]\d)?) of ([\d,]+(?::[0-5]\d)?) hours used, ([\d,]+(?::[0-5]\d)?) left( \(last known\))?\.?(?: (Balances now read in hours instead of Freebucks: .+))?$/, (_match, used, limit, left, stale, conversion) =>
       '已用 ' + used + ' / ' + limit + '，剩余 ' + left + (used.includes(':') ? '（时:分）' : ' 小时') + (stale ? '（上次已知余额）' : '') + (conversion ? '。' + translateValue(conversion) : '')],
@@ -7347,8 +7462,267 @@
     "Deny": "拒绝",
   }
 
+  const templateNames = {
+    "Landing page": "产品落地页",
+    "Store": "商店",
+    "Portfolio": "个人作品集",
+    "Study app": "学习应用",
+    "AI chat": "AI 聊天",
+    "CRM": "客户关系管理",
+    "Chess": "国际象棋",
+    "Orbit": "Orbit 细胞竞技场",
+    "Coil": "Coil 贪吃蛇竞技场",
+    "Buffcraft": "Buffcraft 方块战争",
+    "Crosscut": "Crosscut 方块射击",
+    "Tasky": "Tasky 待办清单",
+    "Study planner": "学习计划",
+    "Shopify storefront": "Shopify 商店",
+    "Fintech landing": "金融科技落地页",
+    "Waitlist": "候补名单",
+    "Blog": "博客",
+    "Customer health": "客户健康度",
+    "Moodboard": "灵感画板",
+    "Bug tracker": "缺陷跟踪",
+    "Desk booking": "工位预订",
+    "Estate agent": "房产中介",
+    "Architecture studio": "建筑事务所",
+    "Designer portfolio": "设计师作品集",
+    "Fusion energy": "聚变能源",
+    "Talent agency": "艺人经纪公司",
+    "Creative agency": "创意工作室",
+    "Skincare shop": "护肤品商店",
+    "Motorcycle shop": "摩托车商店",
+    "Food ordering": "在线点餐",
+    "Restaurant group": "连锁餐厅",
+    "Bar & lounge": "酒吧与休息室",
+    "Kitchenware shop": "厨具商店",
+    "Luxury hotel": "豪华酒店",
+    "Yacht club": "游艇俱乐部",
+    "Tour operator": "旅行社",
+    "Interior showroom": "室内设计展厅",
+    "Insurance landing": "保险服务页",
+    "Messaging SaaS": "短信营销平台",
+    "Product analytics": "产品数据分析",
+    "Language school": "语言学校",
+    "AI study assistant": "AI 学习助手",
+    "Charity impact": "公益项目展示",
+    "Wellness retreat": "养生度假村",
+    "Music venue": "音乐演出场地",
+    "Conference": "会议活动页",
+    "Restaurant": "餐厅",
+    "Burger delivery": "汉堡外卖",
+    "Travel planner": "旅行规划",
+    "Yacht rental": "游艇租赁",
+    "Interior studio": "室内设计工作室",
+    "Luxury real estate": "豪宅房产",
+    "Architecture portfolio": "建筑作品集",
+    "Payments landing": "支付服务介绍页",
+    "Coding assessment": "编程能力测评",
+    "Team platform": "团队协作平台",
+    "Course platform": "课程平台",
+    "Online school": "在线学校",
+    "Online courses": "在线课程",
+    "Community non-profit": "社区公益组织",
+    "Recycling campaign": "回收宣传",
+    "Climate data story": "气候数据专题",
+    "Fundraising platform": "筹款平台",
+    "Conservation": "自然保护",
+    "Boutique hotel": "精品酒店",
+    "Exhibition": "展览与博物馆",
+    "Events studio": "活动工作室",
+    "Theatre": "剧院",
+    "Wedding planner": "婚礼策划",
+    "City marathon": "城市马拉松",
+    "Fractional HR": "兼职人力资源顾问",
+    "Retro terminal": "复古终端",
+    "Blank website": "空白网站",
+    "Command-line tool": "命令行工具",
+    "Web app": "网页应用",
+    "Browser extension": "浏览器扩展",
+    "API service": "API 服务",
+    "Automation script": "自动化脚本",
+    "Voxel bed wars (simple)": "方块床战（简易版）",
+  }
+
+  const templateDescriptions = {
+    "A warm, animated marketing page with a live product mock, feature bento, pricing, FAQ and a demo email form.": "温暖活泼的品牌页，含动态产品预览、功能展示、价格、常见问题和邮箱表单演示。",
+    "An editorial storefront with a catalogue, filters, product pages, a bag and a demo checkout.": "杂志风格商店，含商品目录、筛选、详情页、购物袋和结账演示。",
+    "A creative personal site with case studies, parallax work grid, services and a demo contact form.": "创意个人网站，含项目案例、视差作品网格、服务介绍和联系表单演示。",
+    "Decks and flashcards with learn and match modes, mastery tracking, streaks and progress, per user.": "按用户管理卡组与闪卡，支持学习和配对模式、掌握度跟踪、连续学习记录及进度统计。",
+    "A chat assistant on the Freebuff API: conversations, streamed Markdown replies, a model picker and a daily limit, per user. Bring your own API key.": "基于 Freebuff API 的聊天助手，提供对话、流式 Markdown 回复、模型选择和每日限额，按用户隔离。需自备 API 密钥。",
+    "Contacts, companies, a drag-and-drop deal board, tasks, notes and files, scoped to the signed-in user.": "管理联系人、公司、拖放式销售看板、任务、备注和文件，仅对登录用户开放。",
+    "A quiet multiplayer chess room with guest games, private invitations, clocks, a practice opponent and Freebuff account stats.": "简洁的多人国际象棋房间，支持访客对局、私密邀请、计时、练习对手和 Freebuff 账户数据。",
+    "A pastel multiplayer cell arena with guest rooms, skins and optional Freebuff sign-in. Runs on its own Cloudflare game server.": "马卡龙配色的多人细胞竞技场，支持访客房间、皮肤和可选的 Freebuff 登录，使用独立 Cloudflare 游戏服务器。",
+    "An illustrated arcade game with responsive flight physics, anonymous play, and a verified leaderboard with optional Freebuff sign-in.": "插画风街机游戏，飞行操作灵敏，支持匿名游玩和经验证的排行榜，也可选择 Freebuff 登录。",
+    "A polished multiplayer snake arena with guest play, six colors and smooth mouse, keyboard and touch controls. Runs on its own Cloudflare Durable Object game server.": "精致的多人贪吃蛇竞技场，支持访客游玩、六种颜色及流畅的鼠标、键盘和触屏操作，运行在独立 Cloudflare Durable Object 游戏服务器上。",
+    "A voxel bed-wars game on Freebuff Sites: four-player browser-hosted casual multiplayer, islands, beds, shops, bots and a practice sandbox. Also includes optional Node and Electron builds.": "Freebuff Sites 上的体素床战游戏，支持四人浏览器联机、岛屿、床、商店、机器人和练习沙盒，并提供可选的 Node 与 Electron 版本。",
+    "A solo voxel shooter with five bots, rifle spray, fast knife movement and bunny hopping. Runs on Freebuff Sites with browser-local records.": "单人体验的体素射击游戏，包含五个机器人、步枪连射、快速持刀移动和兔子跳，支持浏览器本地记录。",
+    "A calm to-do app over a landscape: smart lists, due dates, subtasks, repeats, tags, drag to reorder and a command palette, saved in the browser.": "风景主题待办应用，含智能列表、截止日期、子任务、重复任务、标签、拖动排序和命令面板，数据保存在浏览器。",
+    "Plan for a test and spread study sessions across the days before it: drag between days, focus timer, week and month views, progress stats, saved in this browser.": "规划考试前的学习安排，可在日期间拖动计划，使用专注计时器、周月视图和进度统计，数据保存在当前浏览器。",
+    "Brutalist editorial storefront with a Shopify connect wizard: masonry catalogue, collections, product pages, wishlist and a slide-in bag. Demo products until you connect.": "粗野主义杂志风商店，含 Shopify 连接向导、瀑布流商品目录、系列、商品详情、愿望清单和侧滑购物袋。连接前展示演示商品。",
+    "Pure-black fintech marketing site: glossy card over a spinning coin, feature deep dives, pricing with a fee calculator, company, blog and contact pages.": "纯黑金融科技品牌页，展示旋转硬币上的亮面卡片、功能详解、含费用计算器的价格方案，以及公司、博客和联系页面。",
+    "Coming-soon page with a working waitlist: email capture into D1, queue position, referral boosts, a status page and an owner admin view.": "即将上线页面，包含可用的候补名单，可将邮箱存入 D1、查看排队位置、邀请加速、状态页和所有者管理界面。",
+    "Editorial blog and media site: featured story, topics, articles with contents and reading progress, podcasts, resources, dark mode, RSS and sitemap.": "杂志风博客与媒体网站，含精选故事、主题、带目录和阅读进度的文章、播客、资源、深色模式、RSS 和站点地图。",
+    "Customer-success dashboard: ARR-at-risk KPIs, a beeswarm of accounts by health with a draggable risk line, watchlist, renewals, playbooks and live score weights. Uses sample accounts and browser-local data.": "客户成功仪表盘，展示风险 ARR 指标、按健康度排列的账户图和可拖动风险线、关注名单、续约、操作手册及实时评分权重。使用示例账户，数据保存在浏览器。",
+    "Infinite-canvas moodboard: drop or paste images, notes, text and extracted palettes; snap, resize, rotate, present and export. Saves in the browser.": "无限画布灵感板，可拖入或粘贴图片、备注、文字并提取配色，也能吸附、缩放、旋转、演示和导出，数据保存在浏览器。",
+    "Triage: a dark bug tracker with a landing page and a working app: grouped issue list, board, command palette, inbox and insights. Saves in this browser.": "Triage 深色缺陷跟踪器，含产品介绍页和可用应用，提供分组问题列表、看板、命令面板、收件箱和分析，数据保存在浏览器。",
+    "Hybrid-office landing page plus an app to book desks on a floor map, meeting rooms, parking and lockers, check in and plan your week. Demo bookings stay in this browser.": "混合办公介绍页和配套应用，可在楼层图上预订工位、会议室、停车位和储物柜，也可签到和安排每周日程。演示预订保存在浏览器。",
+    "An independent estate agent's site: slow cinematic hero, filterable listings with a map, property pages with gallery, floor plan and mortgage calculator, and a valuation flow.": "独立房产中介网站，含电影感慢节奏首页、带地图的可筛选房源、含图库和平面图的房产详情、房贷计算器及估价流程。",
+    "Plinth Studio: architecture studio site with a bold split hero, stacked project cards over concrete photography, filterable work, project pages with lightbox, studio, services, journal, careers applications and a four-step project brief.": "Plinth Studio 建筑事务所网站，含醒目的分屏首页、混凝土摄影上的项目卡片、可筛选作品、带灯箱的项目详情、工作室、服务、日志、职位申请和四步项目需求表。",
+    "Industrial designer's portfolio: full-screen product render carousel with a huge name, works grid and list with filters, case studies with a gallery viewer, services, about, journal, contact form with a saved draft, and a live style guide.": "工业设计师作品集，含全屏产品渲染轮播、醒目标题、可筛选网格与列表作品、带图库的案例、服务、关于、日志、可保存草稿的联系表单及实时样式指南。",
+    "Tidewell Fusion: dark deep-tech site for a maritime fusion company. SVG reactor and ships, technology explorer, voyage calculator, careers with applications, news and a multi-step early-access form.": "Tidewell Fusion 海事聚变能源深科技网站，含 SVG 反应堆和船舶、技术探索、航程计算器、职位申请、新闻和多步抢先体验表单。",
+    "Bravura Talent: cinematic talent agency site with a full-bleed logotype hero and camera HUD, filterable roster, artist profiles with reel and booking, work, journal, a three-step representation form and a saved shortlist.": "Bravura Talent 电影感艺人经纪网站，含满版文字标志首页和相机取景界面、可筛选艺人名册、带作品集与预约的艺人主页、作品、日志、三步签约申请和已保存候选名单。",
+    "A bold studio site with iridescent 3D objects, huge uppercase type and white, violet and black panels: services, work with case studies, studio, careers with applications and a three-step project brief.": "风格鲜明的工作室网站，使用虹彩 3D 物体、醒目的大写字体及白紫黑色版块，含服务、案例作品、工作室、职位申请和三步项目需求表。",
+    "Dewlab: skincare storefront with a photo hero and floating product cards, catalogue filters by concern and skin type, product pages with reviews, a skin quiz that builds a routine, wishlist, bag drawer, demo checkout and order history.": "Dewlab 护肤品商店，含摄影首页和悬浮商品卡片，可按需求和肤质筛选，提供商品评价、护肤流程测试、愿望清单、侧滑购物袋、结账演示和订单记录。",
+    "Ironvale Moto: motorcycle maker store with a model carousel, spec bento and colour picker, configurator with packs and finance, gear shop, cart drawer, demo checkout, garage, and test ride, service and event booking.": "Ironvale Moto 摩托车品牌商店，含车型轮播、参数展示和选色器、套装及金融方案配置器、装备商店、侧滑购物车、结账演示、车库和试驾维修活动预约。",
+    "Forkfast: a bold fast-food ordering site with promo cards, top picks, categories and live flash deals, plus a menu with filters, dish builder, cart, demo checkout with promo codes, live order tracking and reviews.": "Forkfast 快餐点单网站，含促销卡片、精选推荐、分类和限时优惠，还可筛选菜单、自选菜品、用优惠码体验结账、追踪订单和查看评价。",
+    "Ember & Salt: a multi-location restaurant site with an editorial wordmark hero, filterable menu, six rooms with a map and live hours, three-step table booking, events with seat booking, private dining, gift cards and careers.": "Ember & Salt 多门店餐厅网站，含杂志风文字标志首页、可筛选菜单、带地图和实时营业时间的六个餐厅、三步订位、活动座位预订、私人用餐、礼品卡和职位信息。",
+    "Velvet Hour: a cocktail bar and lounge site with an events lineup and ticket booking, table reservations with live time slots, private event spaces and enquiries, a menu with dietary filters, a gallery and a visit page.": "Velvet Hour 鸡尾酒吧与休息室网站，含活动日程和门票预订、实时可选时段的桌位预约、私人活动场地与咨询、可筛选菜单、图库和到访指南。",
+    "Copperleaf Kitchen: warm kitchenware storefront in cream, teal and mustard with a collage homepage, shop with filters, product pages, bag drawer, demo checkout with discount codes, orders, wishlist and cooking-class booking.": "Copperleaf Kitchen 厨具商店，以奶油色、青绿色和芥末黄呈现温暖风格，含拼贴首页、筛选商品、详情、侧滑购物袋、优惠码结账演示、订单、愿望清单和烹饪课预约。",
+    "Aurelle Heights: alpine luxury hotel site with a framed glass hero and booking bar, rooms and suites with galleries, a three-step booking flow with live prices and offer codes, dining and spa reservations, experiences, offers and My stays.": "Aurelle Heights 高山豪华酒店网站，含玻璃框景首页和预订栏、带图库的客房套房、实时价格和优惠码的三步预订、餐饮水疗预约、体验、优惠及“我的住宿”。",
+    "Harbourline Club: luxury yacht club site with an open-water hero, race calendar and entries, membership application, events with booking, news, marina berth requests and a members portal.": "Harbourline Club 豪华游艇俱乐部网站，含开阔海面首页、赛事日历和报名、会员申请、活动预约、新闻、游艇泊位申请及会员门户。",
+    "Sandline Journeys: Egypt tour operator site where the pyramids rise through the hero headline, with a tour finder, tour pages with live departures, a 3-step booking request, destinations with a season chart, reviews and My trips.": "Sandline Journeys 埃及旅行社网站，首页以金字塔呼应标题，含行程查找、带实时出发信息的旅游详情、三步预订申请、带季节图表的目的地、评价和“我的旅程”。",
+    "Halde Haus: an interior design studio and furniture showroom with a dark editorial hero, process carousel, filterable collection, product pages, quote list, projects with lightbox, journal and a three-step visit booking.": "Halde Haus 室内设计工作室与家具展厅，采用深色杂志风首页，含流程轮播、可筛选系列、商品详情、报价清单、带灯箱的项目、日志和三步到访预约。",
+    "Covewise: airy car-insurance site with a live policy dashboard in a blue-sky hero, four-step quote flow with priced result, plans and comparison, claim filing and tracking, a policyholder account, reviews and a help centre.": "Covewise 清爽明亮的汽车保险网站，蓝天首页内嵌实时保单仪表盘，提供四步报价及价格、方案对比、理赔申请与追踪、投保人账户、评价和帮助中心。",
+    "Relaytext: midnight-navy site for a two-way SMS product with a 3D-render hero and URL-to-AI-demo field, live phone, inbox, campaign and flow mocks, pricing with bill estimator, customers, blog, FAQ and sign-up flows.": "Relaytext 双向短信产品网站采用午夜蓝配色，含 3D 首页和网址转 AI 演示入口、实时手机预览、收件箱、营销活动与流程演示、含账单估算的价格页、客户、博客、常见问题和注册流程。",
+    "Pulseboard: a product-analytics SaaS site with a painted meadow hero and a live product mock in the grass, plus features with working funnel, retention and alert demos, pricing calculator, docs, changelog, status page, sign up and log in.": "Pulseboard 产品分析 SaaS 网站以手绘草地和嵌入草丛的实时产品预览为首页，含可操作的转化漏斗、留存和告警演示、价格计算器、文档、更新日志、状态页及注册登录。",
+    "Lingotree: a playful lilac language-school site with a giant sticker wordmark, draggable hero tags, course catalogue and pages, teachers, pricing, a scored placement test, three-step free-trial booking and a My lessons page.": "Lingotree 活泼的淡紫色语言学校网站，含巨型贴纸风文字标志、可拖动首页标签、课程目录与详情、教师、价格、分级测试、三步免费试听预约和“我的课程”。",
+    "Cramly: neon-green AI study assistant with a glass file-stack hero landing page, plus a working demo app: upload library, a scripted tutor that cites page numbers, spaced-repetition flashcards and practice quizzes. No model calls.": "Cramly 荧光绿 AI 学习助手，首页以玻璃质感文件堆叠为主视觉，并配有演示应用：上传资料库、标注页码的脚本导师、间隔重复闪卡和练习测验，不会调用模型。",
+    "Brightwater Fund: a bold nonprofit site with a split photo-and-orange campaign hero, impact stats, campaigns with live progress, a three-step demo donate flow (one-time or monthly, no payment), donor history, impact report, stories and volunteer forms.": "Brightwater Fund 非营利组织网站，含照片与橙色分屏活动首页、影响数据、实时进度活动，以及三步捐赠演示（单次或每月，不会付款）、捐赠记录、影响报告、故事和志愿者表单。",
+    "Summit Stillness: mountain wellness retreat site with a snowy hero, season-switching activities, chalet amenities, retreat pages with live arrival dates, a three-step booking with running total, gallery, journal and saved bookings.": "Summit Stillness 山地康养度假村网站，含雪景首页、季节活动、木屋设施、显示实时抵达日期的度假详情、三步预订和实时总价、图库、日志及已保存预订。",
+    "Low Frequency: a dark nightlife and live music venue site with event listings and filters, event pages with demo ticketing and checkout, My tickets with transfer and refund, a month calendar, VIP table enquiries, a merch bag and visit info.": "Low Frequency 深色夜生活与现场音乐场地网站，含可筛选活动、购票结账演示、“我的门票”转赠和退款、月历、VIP 桌位咨询、周边商品购物袋和到访信息。",
+    "Assembly: a bold conference site with a filterable two-day agenda, saved sessions with clash warnings and calendar export, speaker profiles, a three-step demo ticket checkout with promo codes, a recordings library, venue, sponsor and FAQ pages.": "Assembly 风格鲜明的会议网站，含可筛选两日议程、带冲突提醒且可导出日历的已收藏场次、讲者主页、优惠码购票演示、录像库、场地、赞助商和常见问题页面。",
+    "Saffron Table: a chef-driven restaurant in cream and rust with a full-width wordmark hero, a menu list that opens into dish photos, tasting menus with a pairing calculator, chef's table seats, a wine list, takeaway ordering and reservations.": "Saffron Table 主厨主理餐厅以奶油色与锈红色为主，含全宽文字标志首页、可展开菜品照片的菜单、餐酒搭配计算器、主厨桌位、酒单、外带点餐和预约。",
+    "Stackd: a loud single-brand burger site with a line-art storefront hero, menu with combos, an illustrated build-your-burger, store locator with map, loyalty rewards with a wallet, catering quotes, demo checkout and live order tracking.": "Stackd 鲜明大胆的汉堡品牌网站，含线描风店面首页、套餐菜单、插画式汉堡自选器、地图门店查找、电子钱包会员奖励、团餐报价、结账演示和实时订单追踪。",
+    "Wayfare: dark night-teal travel site with a trip catalogue and filter pills, trip pages with live departures and booking requests, a destination explorer with season bars, trip builder, travel journal, deals with countdowns and a trip quiz.": "Wayfare：深色蓝绿色旅行网站，包含可筛选的行程目录、实时出发信息和预订申请、带季节图表的目的地探索、行程规划器、旅行日志、限时优惠和旅行问答。",
+    "Bluewake Charters: luxury yacht rental marketplace with a framed hero and search bar, a fleet browser with filters, yacht pages with specs, crew and an availability calendar, a four-step charter booking with extras, destinations and My trips.": "Bluewake Charters：豪华游艇租赁平台，设有带边框的主视觉和搜索栏、可筛选船队目录、展示规格、船员和可用日期的游艇页面、含附加服务的四步包船预订、目的地和“我的行程”。",
+    "Linen & Oak: a service-led interior design studio with a huge wordmark over a full-bleed room, fixed-fee packages with a fee estimator, a room-by-room portfolio with an ideas board, before and after, a style quiz and a four-step consultation booking.": "Linen & Oak：以服务为核心的室内设计工作室，主视觉在全幅房间照片上叠加醒目的品牌字标；包含固定价格套餐和费用估算、分房间展示的作品集和灵感板、改造前后对比、风格问答及四步咨询预约。",
+    "Crestmoor Estates: a bold red-and-monochrome property agency with a cut-out tower hero and black search bar, listings with a map and saved searches, property pages with viewings, new developments, agent directory, valuation tool and market insights.": "Crestmoor Estates：醒目红色与黑白配色的房产中介网站，主视觉为镂空高塔和黑色搜索栏；包含带地图和已保存搜索的房源列表、可预约看房的房产页面、新楼盘、经纪人目录、估值工具和市场分析。",
+    "Atelier Norr: quiet greyscale architecture practice portfolio with a construction-line photo hero and filmstrip project selector, a sortable project index with pins, project pages with lightbox and plans, essays, exhibitions, awards and studio.": "Atelier Norr：风格克制的灰度建筑事务所作品集，主视觉采用带施工线稿的照片，并以胶片条选择项目；包含可排序并带地图定位的项目目录、带灯箱和图纸的项目页面、文章、展览、奖项和工作室介绍。",
+    "Ledgerly: light teal payments site with a live invoice widget in the hero, a send-money calculator with a live FX quote and rate lock, a merchant checkout demo with test cards, developer API docs with a working console, and a pricing calculator.": "Ledgerly：浅青绿色支付网站，主视觉内嵌实时发票组件；包含显示实时汇率并可锁定汇率的转账计算器、支持测试卡的商家结账演示、带可操作控制台的开发者 API 文档和价格计算器。",
+    "Codetrial: dark teal technical-hiring SaaS with a working product: a timed challenge with an in-browser editor, tests run in a Web Worker and a scripted pair assistant, candidate reports with code playback, a question library and assessment builder.": "Codetrial：深青色技术招聘 SaaS 网站，提供可操作的产品演示：带浏览器内编辑器的限时挑战、通过 Web Worker 运行测试并配有脚本化结对助手、支持代码回放的候选人报告、题库和测评构建器。",
+    "Branchwork: an employee-app SaaS site with a live isometric line-art hero, a product page with a working org chart, team directory, news feed, chat, checklists and pulse survey, an ROI calculator, customer stories, integrations, pricing and demo booking.": "Branchwork：员工应用 SaaS 网站，主视觉为实时等距线稿；产品页包含可交互组织架构图、团队目录、动态、聊天、检查清单和员工脉搏调查；另有投资回报率计算器、客户案例、集成、价格方案和演示预约。",
+    "Coursekit: a B2B course platform site with a live hero product mock, a working drag-to-reorder course builder with live quiz codes and publish, creator analytics, a storefront designer with demo checkout, pricing with a fee calculator and integrations.": "Coursekit：面向企业的课程平台，主视觉展示实时产品模型；包含支持拖动排序、实时测验代码和发布的课程构建器、创作者分析、带结账演示的商店设计器、附费用计算器的价格方案和集成。",
+    "Brightpath Academy: a playful dark online-school site with glossy 3D shapes over a blackboard hero, a programme finder, programme pages with curriculum, intakes and a fees calculator, admissions, a five-step application, and a student hub with timetable and grades.": "Brightpath Academy：活泼风格的深色在线学校网站，黑板主视觉点缀亮面 3D 图形；包含课程查找器、展示课程大纲、招生批次和费用计算器的项目页面、招生信息、五步申请流程，以及带课表和成绩的学生中心。",
+    "Skillharbor: a self-paced course marketplace with a photo hero, filterable catalogue, course pages with curriculum previews and reviews, cart and demo checkout, My learning with progress, a lesson player with notes and quizzes, and certificates.": "Skillharbor：可自主安排进度的课程市场，设有照片主视觉、可筛选目录、带课程大纲预览和评价的课程页、购物车与结账演示；“我的学习”显示进度，课程播放器支持笔记和测验，并提供证书。",
+    "Common Ground: a minimal, community-led non-profit on near-black with a teal glow: programmes, a local chapters map, volunteer shifts and events with sign-up, start-a-chapter applications, an annual report, resources library and newsletter archive.": "Common Ground：社区主导的极简非营利组织网站，近黑色背景带青绿色光效；包含项目、本地分会地图、可报名的志愿班次和活动、创建分会申请、年度报告、资源库和 newsletter 存档。",
+    "Loopwise: a playful recycling campaign site with a speckled serif hero over an open bin, a drag-and-drop sorting game, what-goes-where search, collection days by postcode with calendar export, a drop-off map, a household pledge and school resources.": "Loopwise：趣味回收宣传网站，主视觉为敞开的垃圾桶和斑点衬线标题；包含拖放分类游戏、“物品该投哪里”搜索、按邮编查询并可导出日历的收集日期、投放点地图、家庭承诺和学校资源。",
+    "Thawline: a scroll-driven environmental data story with a framed charcoal-portrait hero, four chapters of scrollytelling SVG charts, a methodology page, a data explorer with CSV download, a field-notes journal and a take-action page.": "Thawline：通过滚动讲述环境数据的专题网站，主视觉为带边框的炭笔肖像；包含四章滚动叙事 SVG 图表、研究方法、支持下载 CSV 的数据探索器、实地记录日志和行动倡议页面。",
+    "Raiseright: a peer-to-peer fundraising platform with a photo hero, browse with search and cause filters, a start-a-fundraiser wizard, fundraiser pages with goal progress, updates and donor wall, a demo donate flow (no payment), teams, leaderboard and dashboard.": "Raiseright：点对点筹款平台，设有照片主视觉、支持搜索和主题筛选的浏览页、创建筹款向导，以及展示目标进度、动态和捐赠者墙的筹款页；另有无需付款的捐赠演示、团队、排行榜和控制面板。",
+    "Canopy Trust: a forest and wildlife conservation charity site with a photo carousel hero, expanding impact panels, a project map of protected areas, species profiles, a certified-products finder, a demo adopt-an-acre flow, membership and research reports.": "Canopy Trust：森林与野生动物保护慈善网站，设有照片轮播、可展开的影响力介绍面板、保护区项目地图、物种档案、认证产品查找器、认领一英亩土地演示、会员计划和研究报告。",
+    "The Larkspur: a small city boutique hotel with an editorial photo-and-serif home, rooms compared side by side, direct booking with perks, a hand-drawn neighbourhood map, a bar and café with a live events calendar, packages, gift stays and a guest journal.": "The Larkspur：城市中的小型精品酒店，首页采用杂志风照片和衬线字体；包含客房并排对比、附礼遇的直接预订、手绘街区地图、带实时活动日历的酒吧和咖啡馆、套餐、住宿礼券和住客日志。",
+    "Vantage Hall: a gallery and museum site on a hairline column grid with a serif exhibition hero, exhibition pages with an audio guide, timed-entry booking with a demo checkout, collection search, an interactive floor plan, events and membership.": "Vantage Hall：画廊与博物馆网站，采用纤细分栏网格和衬线展览主视觉；包含带语音导览的展览页、定时入场预约与结账演示、藏品搜索、可交互楼层平面图、活动和会员计划。",
+    "Fretwork Events: a dark event production agency site with a lime-highlight photo hero, hover-swapping city list and sliding project cards, filterable case studies with a shortlist, services, a five-step brief builder with live budget estimate and venue partners.": "Fretwork Events：深色活动制作公司网站，照片主视觉以青柠色点缀；城市列表悬停时切换，项目卡片可滑动；包含可筛选并可加入精选清单的案例、服务介绍、带实时预算估算的五步需求构建器和合作场地。",
+    "The Lantern Theatre: an editorial theatre site with a collage hero, season listings with filters, show pages with cast and creative team, an interactive seat-map booking with price bands and demo checkout, My tickets, membership, donations, learning and access pages.": "The Lantern Theatre：杂志风剧院网站，主视觉采用拼贴设计；包含可筛选演出季、展示演员和创作团队的剧目页、可交互选座并按价位购票的结账演示、“我的票券”、会员、捐赠、教育和无障碍信息页。",
+    "Ever & Aye: a framed editorial wedding planner site with a tilted hero print, services and packages with a fee estimate, real-wedding stories with a lightbox, venue finder with shortlist, budget planner, guest list with RSVPs, checklist and consultation booking.": "Ever & Aye：带边框的杂志风婚礼策划网站，主视觉为倾斜印刷品；包含附费用估算的服务和套餐、可灯箱浏览的真实婚礼故事、可加入精选清单的场地查找器、预算规划、支持 RSVP 的宾客名单、检查清单和咨询预约。",
+    "Harbour City Marathon: a periwinkle city-marathon site with a live countdown and hero carousel, race entry with a demo checkout, an interactive SVG course map with elevation and aid stations, training plans and pace calculator, results search and runner tracking.": "Harbour City Marathon：长春花蓝色城市马拉松网站，设有实时倒计时和主视觉轮播；包含报名结账演示、标注海拔和补给站的可交互 SVG 路线图、训练计划和配速计算器、成绩搜索及选手追踪。",
+    "A free baby tracker for newborns: a cream-and-plum landing page with a live phone demo, sign-in-free onboarding, feed, sleep, diaper and pumping logs with live timers, a 24-hour timeline history with CSV import and export, pricing and a searchable FAQ.": "免费的新生儿记录工具：奶油色和李子紫介绍页，带实时手机演示和免登录引导；可记录喂养、睡眠、换尿布和吸奶并显示计时器，提供 24 小时时间线及 CSV 导入导出、价格信息和可搜索的常见问题。",
+    "A weekly online car auction with a framed coastal-road hero, text-me signup and a run-order lot strip, plus lot pages with a live bid ladder and soft close, an upcoming-shows calendar with reminders, a searchable results archive, how it works and a sell-your-car form.": "每周举办的在线汽车拍卖：主视觉为带边框的海岸公路照片，提供短信提醒注册和按顺序排列的车辆条；另有展示实时竞价阶梯和延时结束机制的车辆页、可设提醒的近期拍卖日历、可搜索的结果存档、流程说明和售车表单。",
+    "Dark green-glow site for a Mac menu bar app: serif hero with a working demo desktop and live battery menu, features, an interactive alert settings demo, changelog with filters and email signup, pricing with demo checkout, and a download thank-you page.": "Mac 菜单栏应用的深绿色光效网站：衬线主视觉展示可操作的桌面演示和实时电池菜单；包含功能介绍、可交互的提醒设置演示、可筛选的更新日志和邮件注册、结账演示及下载感谢页。",
+    "Near-black monochrome site for usage-based billing for AI companies, with a live product card in a satin photo hero, plus a working dashboard (revenue, usage meters, customers), pricing with a bill estimator, a docs quickstart with an API console, and a changelog.": "面向 AI 公司的按用量计费网站，采用近黑色单色设计，缎面照片主视觉展示实时产品卡片；包含可操作的控制面板（收入、用量仪表和客户）、账单估算器、带 API 控制台的文档快速入门和更新日志。",
+    "A royalty-free music library with a big serif hero and photo case-study rail, a track browser with filters and a working player, track pages with mutable stems and WAV preview downloads, playlists, pricing with contact sales and a licensing FAQ with a coverage checker.": "免版税音乐库，设有醒目的衬线主视觉和照片案例栏；包含带筛选器和可用播放器的曲目浏览器、支持调整分轨并下载 WAV 试听的曲目页、播放列表、联系销售的价格信息，以及带授权范围查询器的许可常见问题。",
+    "Off-white bookmark library with a lime-highlight hero and a live search demo, plus a working app: save links with a line of why, tags, collections, item pages and plain-sentence search that turns dates, tags and collections into chips. Pricing and waitlist included.": "米白色书签库网站，主视觉以青柠色点缀并展示实时搜索；应用支持保存链接和收藏理由、添加标签与合集、查看条目，并可用自然语言搜索，将日期、标签和合集转换为筛选项。另含价格和候补名单。",
+    "Dark newsletter platform site with an all-caps pink hero and a layered product collage, plus a working block editor, a templates gallery that loads into the editor, an analytics dashboard on a Worker API, monetization with payouts and offers, and pricing with a subscriber slider.": "深色 newsletter 平台，主视觉采用粉色全大写标题和分层产品拼贴；包含可用的区块编辑器、可载入编辑器的模板库、基于 Worker API 的数据分析面板、支持提现和优惠的变现工具，以及带订阅人数滑块的价格页面。",
+    "A one-person handmade leather shop with a handwritten hero and draggable cut-out pieces, a chat thread that leads to custom orders, product grid with filters, product pages with leather and initials, a cart drawer, a custom-order request form and the maker's story.": "个人手工皮具商店，主视觉采用手写字体和可拖动剪贴图案；包含可发起定制订单的聊天、带筛选器的商品网格、可选择皮革和刻字的商品页、侧边购物车、定制申请表和创作者故事。",
+    "Peoplefirst Partners: a warm fractional Head of People site with a glowing pill-button hero and outcome marquee, services with plan pricing, an interactive 90-day plan with saved ticks, filterable case studies, and a three-step free HR audit booking with live time slots.": "Peoplefirst Partners：温暖风格的兼职人力资源负责人服务网站，主视觉有发光胶囊按钮和滚动成果展示；包含分方案定价的服务、可勾选保存的 90 天计划、可筛选案例，以及带实时可选时段的三步免费人力资源审查预约。",
+    "Clipwise: a warm near-black screen-recording site and app. A recording library with playlists and a simulated recorder, share pages with a player, transcript and timestamped comments, an agent terminal, integrations, pricing and download.": "Clipwise：暖色调近黑色屏幕录制网站和应用，包含带播放列表的录制库和模拟录制器、带播放器、转录和时间戳评论的分享页、智能体终端、集成、价格和下载入口。",
+    "A cream voice-to-text app site with a serif hero where rambling speech loops into a waveform and comes out as clean text. Includes a live dictation demo with tones and history, platform showcase, use cases, pricing with trial modal, download and changelog.": "奶油色语音转文字应用网站，衬线主视觉展示语音变成波形并转为整洁文本的过程；包含带提示音和历史记录的实时听写演示、平台展示、使用场景、带试用弹窗的价格页、下载入口和更新日志。",
+    "A loud personal site for a design teacher selling a video course: torn-paper portrait hero with scribbled notes and low-poly jungle animals, curriculum with progress, locked lessons and demo enrolment, a lesson player, articles with margin notes, about and newsletter signup.": "为销售视频课程的设计教师打造的个性鲜明的个人网站：主视觉是撕纸风肖像、手写笔记和低多边形丛林动物；包含带进度的课程大纲、锁定课程和报名演示、课程播放器、带边注的文章、个人介绍和 newsletter 注册。",
+    "A pale studio site for a desk LED status display: a hero where the device's controls actually work, a configurator with a live LED message preview, specs, an app library with installs and a developer API, cart and demo checkout, and a support FAQ with a contact form.": "桌面 LED 状态显示器的浅色工作室网站：主视觉中的设备控制可实际操作；包含实时预览 LED 消息的配置器、产品规格、带安装功能的应用库和开发者 API、购物车与结账演示，以及带联系表单的支持常见问题。",
+    "A pen-and-ink retirement planning firm site: centred serif hero over a lake landscape with drifting clouds and a balloon, an illustrative retirement calculator, services and fees, advisor team with bios, articles with filters, and a schedule-a-meeting form with live time slots.": "钢笔墨水风格的退休规划公司网站：居中的衬线主视觉叠加湖景、飘云和气球；包含插画风退休计算器、服务与费用、附简介的顾问团队、可筛选文章，以及带实时可选时段的会面预约表单。",
+    "A store for inflatable abstract 3D illustrations: a white hero with floating knit, foil, velvet and glass objects around a huge headline, a filterable asset library, asset pages with a licence picker, bundles, a cart with demo checkout and downloads, and a licence page.": "充气抽象 3D 插画商店：白色主视觉中，针织、箔纸、天鹅绒和玻璃质感物体漂浮在醒目标题周围；包含可筛选素材库、带许可选项的素材页、素材包、带结账演示和下载功能的购物车，以及许可说明页。",
+    "Orange CRT product site for a coding agent: a working terminal home with arrow-key selling points, ASCII art and a command prompt (help, pricing, docs, about), plus docs, pricing with sign-up, changelog, shortcut overlay, three phosphor colours and an effects switch.": "编程智能体的橙色 CRT 复古产品网站：可操作的终端首页通过方向键浏览产品亮点，包含 ASCII 艺术和命令提示符（帮助、价格、文档、关于）；另有文档、带注册入口的价格页、更新日志、快捷键浮层、三种荧光色和效果开关。",
+    "A pale-mint site for an API connecting EVs, heat pumps and batteries to the grid, with dot-matrix hero columns, a live smart-charging scheduler, a quickstart that runs against a sandbox API, a searchable device directory, use cases, pricing and a contact sales form.": "浅薄荷绿网站，介绍将电动汽车、热泵和电池接入电网的 API，主视觉采用点阵分栏；包含实时智能充电调度器、可通过沙盒 API 运行的快速入门、可搜索设备目录、使用场景、价格和联系销售表单。",
+    "A hand-drawn, monochrome indie game site with a doodle-crowd title screen and an eyeball wordmark, a playable canvas mini-game with keyboard and touch controls and saved scores, a tutorial, an unlockable character gallery, a press kit with key requests, and a devlog.": "手绘黑白风格独立游戏网站，标题画面有涂鸦人群和眼球字标；包含支持键盘与触屏操作并可保存分数的 Canvas 小游戏、教程、可解锁角色画廊、支持申请密钥的媒体资料包和开发日志。",
+    "An independent film studio site with a disc-reel hero: films as spinning discs on pale paper with ruled credits and press quotes, a filterable film index, film pages with formats to buy, a shop for physical media and merch, a cart drawer with demo checkout, and a newsletter.": "独立电影工作室网站，主视觉将影片呈现为在浅色纸张上旋转的碟片，配有横线排版的演职员表和媒体评价；包含可筛选影片目录、多种购买格式的电影页、实体影像和周边商店、带结账演示的侧边购物车及 newsletter。",
+    "A Mediterranean family-farm shop in cream and maroon: tilted jars float over a hillside with curved serif type, plus a filterable larder, product pages with live stock, farm story, recipes, and a bag with promo codes and demo checkout.": "地中海家庭农场商店，采用奶油色和栗红色配色：倾斜的罐子漂浮在山坡上方，搭配弧形衬线字体；另有可筛选食品储藏室、实时库存商品页、农场故事、食谱，以及支持优惠码和结账演示的购物袋。",
+    "A clean page for your next website. Add your content, preview it live and publish with Freebuff.": "为你的下一个网站准备的简洁页面。添加内容、实时预览，并使用 Freebuff 发布。",
+    "A small terminal tool with a greeting, options, help and tests. Start here for local utilities and developer tools.": "简单的终端工具，包含问候语、选项、帮助和测试。可从这里开始构建本地实用工具和开发者工具。",
+    "A small app with accounts and saved data. Start with a personal notes workspace, then build your own product. Publishes with Freebuff.": "简单的应用，支持账号和数据保存。可从个人笔记空间开始，再逐步构建自己的产品，并通过 Freebuff 发布。",
+    "Add a tool to your browser. Starts with a popup that saves the current page to a private reading list on your device, ready to customize.": "为浏览器添加一个工具。初始弹窗可将当前页面保存到设备上的私人待读清单，之后可按需自定义。",
+    "A backend for your app, with JSON endpoints, input validation, health checks and an interactive explorer. Ready to publish with Freebuff.": "为应用搭建后端，包含 JSON 接口、输入验证、运行状况检查和可交互探索工具，可通过 Freebuff 发布。",
+    "Automate a task or process files. Starts with a working text-file summary, command-line options, JSON output and tests. Runs locally with no account setup.": "自动执行任务或处理文件。初始项目提供可用的文本摘要、命令行选项、JSON 输出和测试，可在本地运行，无需设置账号。",
+    "A small voxel bed-wars game against bots, all in the page: team islands over the void, beds to protect, building, melee with crits and sprint knockback, an iron shop and three bot levels.": "在网页中游玩的简易方块床战游戏，对手为机器人：各队分守虚空上方的岛屿，玩家需要保护床铺、建造防御，并进行带暴击和冲刺击退效果的近战；包含铁锭商店和三档机器人难度。",
+  }
+
+  const appearancePresetNames = {
+    'OG Shine': '经典亮色', Alpine: '高山', Dune: '沙丘', Tide: '潮汐', Blossom: '花开',
+    Orbit: '轨道', Ember: '余烬', Kanagawa: '神奈川', Aurora: '极光', 'Violet hour': '暮紫',
+    Phosphor: '荧光', Mirage: '幻景', Nebula: '星云', Frost: '霜白', Paper: '纸页', Carbon: '碳黑',
+    Peach: '蜜桃', Midnight: '午夜', Lilac: '丁香紫', Dusk: '黄昏', Seafoam: '海沫',
+    Graphite: '石墨', Daybreak: '破晓', Sherbet: '果味冰沙',
+  }
+
+  const wrappedLabels = {
+    Start: '开始', 'in Freebuff': '年 Freebuff 年度回顾',
+    'Wrapped unlocks at': '年度回顾解锁条件', 'days of building': '天开发活动',
+    'You have': '已累计', 'so far': '天', 'dollar this year': '美元', 'dollars this year': '美元',
+    'Saved a month': '平均每月节省', 'That is about': '约相当于', 'novels of text': '本小说的文字量',
+    'Busiest month': '最活跃月份', 'at night': '点（深夜）', 'in the morning': '点（上午）',
+    'in the afternoon': '点（下午）', 'in the evening': '点（晚上）',
+    'Of work at night': '的工作在深夜完成', 'Of work in the morning': '的工作在上午完成',
+    'Of work in the afternoon': '的工作在下午完成', 'Of work in the evening': '的工作在晚上完成',
+    'Nights up past midnight': '工作到午夜后的天数', 'Earliest start': '最早开始时间',
+    project: '个项目', projects: '个项目', 'hour on one project': '小时用在同一个项目上',
+    'hours on one project': '小时用在同一个项目上', 'Your favorite project': '你最常使用的项目',
+    'Lines changed': '修改行数', 'Messages sent': '已发送消息', 'Of all users': '在全部用户中',
+    'Project you made': '创建的项目', 'Projects you made': '创建的项目', 'Biggest day': '单日最高用量',
+    'This year you were': '你今年的开发风格', 'Saved on AI': '节省的 AI 开支',
+    'Project made': '已创建项目', 'Projects made': '已创建项目',
+    'The night owl': '夜猫子', 'You work best at night': '你在深夜效率最高', 'I work best at night': '我在深夜效率最高',
+    'The early bird': '早起鸟', 'You start before everyone else': '你比大家都开工得早',
+    'I start before everyone else': '我比大家都开工得早', 'The explorer': '探索者',
+    'You love trying new tools': '你喜欢尝试新工具', 'I love trying new tools': '我喜欢尝试新工具',
+    'The weekend warrior': '周末行动派', 'You build on weekends': '你喜欢在周末开发', 'I build on weekends': '我喜欢在周末开发',
+    'The marathoner': '长跑选手', 'You show up day after day': '你日复一日坚持开发', 'I show up day after day': '我日复一日坚持开发',
+    'The sprinter': '冲刺选手', 'You go all in on big days': '你会在关键日子全力以赴',
+    'I go all in on big days': '我会在关键日子全力以赴', 'Share your': '分享你的',
+    'Drawing your picture…': '正在生成图片…', 'The picture could not be drawn.': '无法生成图片。',
+    'Picture copied.': '已复制图片。', 'Copy is not available here.': '当前无法复制。',
+    January: '1 月', February: '2 月', March: '3 月', April: '4 月', May: '5 月', June: '6 月',
+    July: '7 月', August: '8 月', September: '9 月', October: '10 月', November: '11 月', December: '12 月',
+  }
+
   function translateUiLabel(value, element) {
     const key = value.trim()
+    if (element.closest?.('.template-card-name') && Object.hasOwn(templateNames, key)) {
+      return value.replace(key, templateNames[key])
+    }
+    if (element.closest?.('.template-tile-description') && Object.hasOwn(templateDescriptions, key)) {
+      return value.replace(key, templateDescriptions[key])
+    }
+    if (element.closest?.('.template-tile-remixes') && /^(?:remix|remixes)$/.test(key)) return '次改编'
+    if (element.closest?.('.appearance-preset-label, .workspace-theme-preset')) {
+      if (Object.hasOwn(appearancePresetNames, key)) return value.replace(key, appearancePresetNames[key])
+    }
+    if (element.matches?.('.appearance-preset, .workspace-theme-preset')) {
+      const preset = /^(.+) (preset|theme)$/.exec(key)
+      if (preset && Object.hasOwn(appearancePresetNames, preset[1])) {
+        return appearancePresetNames[preset[1]] + (preset[2] === 'theme' ? '主题' : '预设')
+      }
+    }
+    if (element.closest?.('.wrapped-card')) {
+      if (key === 'Your') return ''
+      if (Object.hasOwn(wrappedLabels, key)) return value.replace(key, wrappedLabels[key])
+      const rank = /^Top ([\d.]+%)$/.exec(key)
+      if (rank) return '前 ' + rank[1]
+      const active = /^([\d,]+) active days?$/.exec(key)
+      if (active) return '活跃 ' + active[1] + ' 天'
+    }
+    if (element.closest?.('.workspace-wrapped-banner, [data-testid="wrapped-entry"]')) {
+      if (key === 'Your') return ''
+      if (key === 'Wrapped') return ' 年度回顾'
+    }
+    if (key === 'Share your' && element.matches?.('.workspace-activity-share-title')) return '分享你的年度回顾 · '
+    if (element.closest?.('.workspace-archive')) {
+      const archived = /^Archived\s*([\d年月日]+)$/.exec(key)
+      if (archived) return '归档于 ' + archived[1]
+    }
+    if (element.matches?.('time')) {
+      if (key === 'at') return ' '
+      const time = /^(.+[年月日周].*?) at (\d{1,2}:\d{2})$/.exec(key)
+      if (time) return time[1] + ' ' + time[2]
+    }
     if (key === 'Search' && element.closest?.('.workspace-search-button, .workspace-search-modal')) return value.replace(key, '搜索')
     if (key === 'Filter' && element.closest?.('.workspace-search-filter')) return value.replace(key, '筛选')
     if (element.closest?.('.xp-earn')) {
@@ -7522,6 +7896,10 @@
   }
 
   function translateAttributes(element) {
+    if (element.tagName === 'ARTICLE' && element.matches?.('.workspace-user-message') && element.getAttribute('aria-label') === 'Your message') {
+      element.setAttribute('aria-label', '你的消息')
+      stats.attributes += 1
+    }
     // A composer's placeholder describes the UI, not the user's draft. Keep
     // text/value protection and all enclosing ignored regions in force.
     const isUiTextarea =
@@ -7568,7 +7946,8 @@
       } else if (name === 'aria-label' && element.matches?.('.workspace-typing-indicator')) {
         after = translateTypingLabel(before, element)
       } else {
-        const scoped = /^(?:Search|Filter|Join|Post|Cards|About Cards|Sign|Extract|Out|Black|Placement)$/.test(before)
+        const scoped = /^(?:Search|Filter|Join|Post|Cards|About Cards|Sign|Extract|Out|Black|Placement)$/.test(before) ||
+          element.matches?.('.appearance-preset, .workspace-theme-preset')
         after = (scoped ? translateUiLabel(before, element) : undefined) ?? translateValue(before)
       }
       if (after !== before) {
