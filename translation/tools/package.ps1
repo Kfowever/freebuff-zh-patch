@@ -104,7 +104,9 @@ try {
         [PSCustomObject]@{Name=$name;Source=$_.Source}
     }) + @('compatibility.json','compatibility.json.sig' | ForEach-Object { [PSCustomObject]@{Name=('translation/' + $_);Source=(Join-Path $repo $_)} }) + @($libraryEntries | ForEach-Object { [PSCustomObject]@{Name=('translation/library/' + $_.Name);Source=$_.Source} })
     $offlineAsset = Make-Zip "Freebuff-Setup-$ReleaseVersion.zip" $offlineEntries $publicDir "v$ReleaseVersion"
-    $notes = "适用于 **Freebuff $($library.appVersions -join ' / ') / Windows x64**。`n`n**[点击下载汉化安装包]($($offlineAsset.url))** → 全部解压 → 双击 **安装.cmd**。`n`n下方 Source code 是源码，无需下载。`n`nSHA-256：``$($offlineAsset.sha256)```n"
+    $versions = @($library.appVersions | Sort-Object { [version]$_ })
+    $support = if ($versions.Count -eq 1) { "**$($versions[0])**" } else { "从 **$($versions[0])** 到 **$($versions[-1])** 的大部分版本" }
+    $notes = "Windows x64，支持 Freebuff $support。`n`n**[点击下载汉化安装包]($($offlineAsset.url))** → 全部解压 → 双击 **安装.cmd**。`n`n下方 Source code 是源码，无需下载。`n`nSHA-256：``$($offlineAsset.sha256)```n"
     [IO.File]::WriteAllText((Join-Path $OutputDir 'release-notes.md'),$notes,(New-Object Text.UTF8Encoding($false)))
     Write-Output "PASS: 发行版 $ReleaseVersion，安装器 $installerVersion，翻译库 $($library.version)。"
     Write-Output "输出：$OutputDir"

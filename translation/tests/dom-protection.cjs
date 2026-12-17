@@ -41,9 +41,10 @@ function element(tagName = 'div', parentElement = null, attributes = {}) {
   }
 }
 
-function boot(root) {
+function boot(root, location) {
   let onReady, onMutation
   const context = {
+    location,
     Node: { ELEMENT_NODE: 1, TEXT_NODE: 3, DOCUMENT_NODE: 9, DOCUMENT_FRAGMENT_NODE: 11 },
     NodeFilter: { SHOW_ELEMENT: 1, SHOW_TEXT: 4 },
     MutationObserver: class { constructor(callback) { onMutation = callback } observe() {} },
@@ -96,6 +97,41 @@ function runScenario(name, container, tag = 'a', expected = 'Plan') {
   target.childNodes = [label]
   context.__FREEBUFF_ZH_PATCH__.translateAll()
   equal(label.textContent, expected === 'Plan' ? 'Agent changed 2 files' : '智能体修改了 2 个文件', `${name}: contextual heading`)
+}
+
+{
+  const root = element('main')
+  const label = (parent, className, value) => {
+    const node = element('span', parent, { class: className })
+    node.textContent = value
+    parent.childNodes.push(node)
+    return node
+  }
+  const hours = label(root, 'workspace-snooze-unit-label', 'Hours')
+  const balance = label(root, 'wallet', 'Hours')
+  const age = label(root, 'workspace-thread-time', '47d')
+  const name = label(root, 'workspace-storage-worktree-name', 'Settings')
+  const custom = label(root, 'rd-section-title', 'Edit')
+  const dialog = element('div', root, { class: 'workspace-dialog' })
+  root.childNodes.push(dialog)
+  for (const value of ['Remove ', '3', ' ', 'worktrees', '?']) {
+    dialog.childNodes.push({ nodeType: 3, parentElement: dialog, nodeValue: value })
+  }
+  const guide = element('div', root, { id: 'card' })
+  root.childNodes.push(guide)
+  const title = label(guide, 'title', 'Drag Freebuff into the list')
+  const count = label(guide, 'badge', '1 of 2')
+  const { context } = boot(root, { pathname: '/app.asar/electron/computer-guide.html' })
+  equal(hours.textContent, '小时', 'snooze uses duration units')
+  equal(balance.textContent, '小时额度', 'wallet shows the allowance')
+  equal(age.textContent, '47天', 'sidebar chat age')
+  equal(name.textContent, 'Settings', 'worktree name is personal content')
+  equal(custom.textContent, 'Edit', 'custom section title remains unchanged')
+  equal(dialog.textContent, '确认移除 3 个工作树？', 'split cleanup confirmation')
+  equal(title.textContent, '将 Freebuff 拖入列表', 'macOS guide title')
+  equal(count.textContent, '第 1 步，共 2 步', 'macOS guide count')
+  context.__FREEBUFF_ZH_PATCH__.translateAll()
+  equal(dialog.textContent, '确认移除 3 个工作树？', 'cleanup confirmation stays stable')
 }
 
 runScenario('chat link', element('div', null, { class: 'bubble' }))
@@ -373,9 +409,9 @@ for (const protection of ['none', 'outer-bubble', 'explicit', 'editable', 'wrong
 }
 {
   const guide = 'Balances now read in hours instead of Freebucks: 1 hour = 5 Freebucks, an hour on MiMo v2.6 Flash Slow. Nothing was taken from your balance, and a 3x model uses 3 hours per session hour.'
-  const guideZh = '余额现在以小时而非 Freebucks 显示：每 1 小时 = 5 Freebucks；在 MiMo v2.6 Flash Slow 上运行 1 小时。余额没有被扣除，而 3 倍耗用模型每运行 1 小时会消耗 3 小时额度。'
+  const guideZh = '余额现已改用小时显示。1 小时额度等于 5 Freebucks，可使用 MiMo v2.6 Flash Slow 一小时。你的余额没有减少。使用 3 倍费率的模型时，会话每运行 1 小时会消耗 3 小时额度。'
   const en = `5 hours left of today's 5. Daily hours refill each day and don't carry over. ${guide}`
-  const zh = `今日 5 小时额度中剩余 5 小时。每日小时额度每天补充，不会结转。${guideZh}`
+  const zh = `今日 5 小时额度中剩余 5 小时。每日额度按天重置，未用部分不结转。${guideZh}`
   const root = element('main')
   const balance = element('div', root, { class: 'sidebar-new-chat sidebar-balance', 'data-tooltip': en })
   const chat = element('div', root, { class: 'bubble', 'data-tooltip': en })
@@ -391,7 +427,7 @@ for (const protection of ['none', 'outer-bubble', 'explicit', 'editable', 'wrong
   onMutation([{ type: 'childList', addedNodes: [portal] }])
   equal(portal.textContent, zh, 'balance tooltip portal added on hover')
   const refreshedEn = `1 hour left of today's 5. Daily hours refill each day and don't carry over. Last known balance; refreshing. ${guide}`
-  const refreshedZh = `今日 5 小时额度中剩余 1 小时。每日小时额度每天补充，不会结转。当前为上次确认的余额，正在刷新。${guideZh}`
+  const refreshedZh = `今日 5 小时额度中剩余 1 小时。每日额度按天重置，未用部分不结转。当前为上次确认的余额，正在刷新。${guideZh}`
   balance.setAttribute('data-tooltip', refreshedEn)
   portal.childNodes[0].nodeValue = refreshedEn
   onMutation([{ type: 'attributes', target: balance }, { type: 'characterData', target: portal.childNodes[0] }])
@@ -514,12 +550,12 @@ for (const protection of ['none', 'outer-bubble', 'explicit', 'editable', 'wrong
   equal(chat.textContent, '聊天', 'workspace Chat mode')
   equal(project.textContent, 'Chats', 'project name stays unchanged')
   equal(preview.textContent, 'Read files, but keep this filename.', 'free-form streaming preview stays unchanged')
-  equal(activity.textContent, '读取了文件，运行了命令', 'combined tool activity')
+  equal(activity.textContent, '读取了多个文件，运行了命令', 'combined tool activity')
   equal(composer.getAttribute('data-placeholder'), '向 Freebuff 提问…输入 / 查看命令，输入 @ 搜索文件', 'composer command and files hint')
   equal(composer.getAttribute('aria-label'), '发送给 Freebuff', 'composer accessible label')
   equal(composer.textContent, 'Thought', 'composer draft stays unchanged')
-  equal(balance.getAttribute('aria-label'), '每日小时额度：剩余 5:00 / 5:00（时:分）', 'clock balance accessible label')
-  equal(balance.getAttribute('data-tooltip'), '今日额度剩余 5:00 / 5:00（时:分）。每日小时额度每天补充，不会结转。', 'clock balance tooltip')
+  equal(balance.getAttribute('aria-label'), '每日额度：剩余 5:00 / 5:00（时:分）', 'clock balance accessible label')
+  equal(balance.getAttribute('data-tooltip'), '今日额度剩余 5:00 / 5:00（时:分）。每日额度按天重置，未用部分不结转。', 'clock balance tooltip')
   equal(todo.textContent, '已完成 0/7 项', 'todo tool progress')
   equal(todo.getAttribute('title'), '已完成 0/7 项', 'todo progress tooltip')
   equal(readPath.textContent, '0/7 done', 'matching file path stays unchanged')
@@ -528,7 +564,7 @@ for (const protection of ['none', 'outer-bubble', 'explicit', 'editable', 'wrong
   activity.childNodes[0].nodeValue = 'Read files, ran a tool'
   onMutation([{ type: 'characterData', target: todo.childNodes[0] }, { type: 'characterData', target: activity.childNodes[0] }])
   equal(todo.textContent, '已完成 3/7 项', 'dynamic todo tool progress')
-  equal(activity.textContent, '读取了文件，使用了工具', 'dynamic combined tool activity')
+  equal(activity.textContent, '读取了多个文件，使用了工具', 'dynamic combined tool activity')
 }
 {
   const root = element('main')

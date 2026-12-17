@@ -2,14 +2,39 @@
     "schemaVersion":  1,
     "repository":  "Kfowever/freebuff-zh-patch",
     "installer":  {
-                      "fileName":  "Freebuff-Zh-Installer-0.11.12.zip",
-                      "url":  "https://github.com/Kfowever/freebuff-zh-patch/releases/download/updates-v0.11.15/Freebuff-Zh-Installer-0.11.12.zip",
-                      "sha256":  "e025d90f0f23baf5b157b3091db4c25c3312ed4add8f323a7199235eb666faf4",
-                      "size":  30616,
-                      "version":  "0.11.12",
-                      "manifestSha256":  "59ea9d3d74fd070a89df6b2f895f31f6f75e4358a6b52856a16c684597b02d9e"
+                      "fileName":  "Freebuff-Zh-Installer-0.11.13.zip",
+                      "url":  "https://github.com/Kfowever/freebuff-zh-patch/releases/download/updates-v0.11.17/Freebuff-Zh-Installer-0.11.13.zip",
+                      "sha256":  "bb91eb1d2010b909d86dee1c61d54b1dbeba73b65c1023245458985041fa6d34",
+                      "size":  30146,
+                      "version":  "0.11.13",
+                      "manifestSha256":  "2a4a2498e29bf71d8a73cebbf5a6b2a447ca518e9bd9e434f0710cdf425789e1"
                   },
     "libraries":  [
+                      {
+                          "fileName":  "Freebuff-Zh-Library-0.10.15.zip",
+                          "url":  "https://github.com/Kfowever/freebuff-zh-patch/releases/download/updates-v0.11.17/Freebuff-Zh-Library-0.10.15.zip",
+                          "sha256":  "e332e500886a1cfc10ce68271ae6aa096cf6c926bfb725c0485690618b820762",
+                          "size":  295964,
+                          "version":  "0.10.15",
+                          "manifestSha256":  "1208ff42e914234b314e4a5c376ba34507fc7585baade6d674b4c5fb302313c9",
+                          "minInstallerVersion":  "0.11.0",
+                          "appVersions":  [
+                                              "0.0.196.0",
+                                              "0.0.198.0",
+                                              "0.0.200.0",
+                                              "0.0.201.0",
+                                              "0.0.202.0",
+                                              "0.0.203.0",
+                                              "0.0.204.0",
+                                              "0.0.205.0",
+                                              "0.0.206.0",
+                                              "0.0.208.0",
+                                              "0.0.209.0",
+                                              "0.0.210.0",
+                                              "0.0.211.0",
+                                              "0.0.212.0"
+                                          ]
+                      },
                       {
                           "fileName":  "Freebuff-Zh-Library-0.10.14.zip",
                           "url":  "https://github.com/Kfowever/freebuff-zh-patch/releases/download/updates-v0.11.16/Freebuff-Zh-Library-0.10.14.zip",

@@ -36,10 +36,11 @@ def main():
     if not profiles:
         parser.error("找不到 macOS 适配文件。")
     versions = [json.loads(profile.read_text(encoding="utf-8"))["appVersion"] for profile in profiles]
-    supported = "、".join(v[:-2] if v.endswith(".0") else v for v in versions)
+    versions.sort(key=lambda version: tuple(map(int, version.split("."))))
+    supported = f"从 {versions[0]} 到 {versions[-1]} 的大部分版本" if len(versions) > 1 else versions[0]
     guide = (
         "Freebuff macOS 汉化安装\n\n"
-        f"适配 Freebuff {supported}。Apple 芯片和 Intel 共用本包，需要 Python 3。\n\n"
+        f"支持 Freebuff {supported}。Apple 芯片和 Intel 共用本包，需要 Python 3。\n\n"
         "全部解压后，双击「安装.command」。看到汉化完成后重新打开 Freebuff。\n"
         "还原时双击「恢复英文.command」，检查时双击「查看状态.command」。\n\n"
         "命令行和自定义安装位置见 translation/docs/macos.md。\n"

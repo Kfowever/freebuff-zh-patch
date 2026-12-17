@@ -9,7 +9,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "I will hold only one Freebuff account. Creating, buying or sharing more than one account is not allowed, and every account I hold may be suspended if I do.",
-    "我只持有一个 Freebuff 账户。我不得创建、购买或分享多个账户；如有违反，我持有的所有账户都可能被停用。"
+    "我只会持有一个 Freebuff 账户。我不会创建、购买或共享多个账户。如有违反，我持有的所有账户都可能被停用。"
   ],
   [
     "Zero tolerance",
@@ -37,11 +37,11 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "This suspension can't be appealed here. If you believe it's a mistake, email support from the address you sign in with.",
-    "无法在此申诉此次停用。如认为有误，请使用登录账户的邮箱联系支持团队。"
+    "此次账户停用无法在这里申诉。如果你认为有误，请用登录邮箱发邮件联系支持团队。"
   ],
   [
     "Restart the Freebuff CLI or Desktop to pick it back up.",
-    "重启 Freebuff CLI 或桌面应用以继续。"
+    "重启 Freebuff CLI 或桌面版即可继续。"
   ],
   [
     "Type your full name to sign.",
@@ -77,7 +77,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Yearly payment",
-    "年度付款"
+    "按年付款"
   ],
   [
     "One year, no renewal. More payment options, including crypto and mobile wallets.",
@@ -177,7 +177,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Thanks, your verification is complete.",
-    "感谢，验证已完成。"
+    "谢谢，验证已完成。"
   ],
   [
     "We could not start your verification. Please try again.",
@@ -209,7 +209,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "That provider belongs to another Freebuff account.",
-    "该提供方已关联到另一个 Freebuff 账户。"
+    "该登录方式已关联到另一个 Freebuff 账户。"
   ],
   [
     "This permanently deletes your account. It cannot be undone.",
@@ -253,11 +253,11 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Verifying a phone number won’t lift a suspension.",
-    "验证手机号不会解除账户停用。"
+    "验证手机号无法恢复已停用的账户。"
   ],
   [
     "A plan is required",
-    "需要套餐"
+    "需要订阅套餐"
   ],
   [
     "Verify by SMS instead",
@@ -349,7 +349,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Line totals include each saved edit.",
-    "行数总计包含每次已保存的编辑。"
+    "每次保存的修改都会计入总行数。"
   ],
   [
     "Select the local project again to open its terminal.",
@@ -361,7 +361,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Open local files in the latest Freebuff Desktop app.",
-    "在最新版 Freebuff 桌面应用中打开本地文件。"
+    "请在最新版 Freebuff 桌面版中打开本地文件。"
   ],
   [
     "For projects on this computer",
@@ -377,11 +377,11 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Your own AI providers aren’t available in this environment.",
-    "当前环境不支持使用你自己的 AI 提供方。"
+    "当前环境不支持使用自选的 AI 服务商。"
   ],
   [
     "Subscriber role active.",
-    "订阅者身份已生效。"
+    "订阅者身份组已生效。"
   ],
   [
     "Link your Discord account.",
@@ -421,7 +421,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Your account has been suspended for accessing Freebuff with a third-party client or proxy. Free mode is only available through official Freebuff clients (the CLI, Desktop, and freebuff.com).",
-    "由于你使用第三方客户端或代理访问 Freebuff，账户已被暂停。免费模式仅可通过 Freebuff 官方客户端使用（CLI、Desktop 和 freebuff.com）。"
+    "由于你使用第三方客户端或代理访问 Freebuff，账户已被停用。免费模式仅可通过 Freebuff 官方客户端使用（CLI、桌面版和 freebuff.com）。"
   ],
   [
     "Couldn’t restore your account. Try again.",
@@ -429,7 +429,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Agree to the Freebuff usage rules, then we review your account history. Some suspensions can only be lifted with a paid plan.",
-    "请同意 Freebuff 使用规则，然后我们会审核你的账户历史记录。部分暂停状态只能通过付费套餐解除。"
+    "请先同意 Freebuff 使用规则，我们随后会审核你的账户历史记录。部分被停用的账户只有订阅付费套餐才能恢复。"
   ],
   [
     "Your account can be restored at no cost: verify your mobile number with a one-time SMS code. This is your account’s one appeal, so if a third-party client is detected again, the ban is permanent.",
@@ -457,7 +457,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Due to the severity of the violation on this account, the only way to lift the suspension is to subscribe to a plan. Your account is reinstated as soon as the payment clears.",
-    "由于此账户违规情节严重，只有订阅套餐才能解除暂停。付款成功后，账户会立即恢复。"
+    "由于此账户违规情节严重，只有订阅套餐才能恢复使用。付款成功后，账户会立即恢复。"
   ],
   [
     "Exit preview",
@@ -545,15 +545,15 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Freebuff keeps the result, a keyed hash of your document (never the document number itself), the issuing country and document type, the scores and the warnings Didit raises. We do not keep your photos, your selfie or your name and date of birth from the document. Didit keeps its copy for up to the retention period set in our Didit account, then deletes it; biometric data is never kept longer than necessary for this purpose and in any case no longer than three years after your last interaction with Freebuff. Deleting your Freebuff account asks Didit to erase your verification, except where the account was suspended for abuse.",
-    "Freebuff 会保留验证结果、你证件的带密钥哈希值（绝不会保留证件号码本身）、签发国家或地区、证件类型、评分以及 Didit 提供的警告。我们不会保留你的证件照片、自拍照，也不会保留证件上的姓名和出生日期。Didit 会按我们在其账户中设置的保留期限保存副本，之后将其删除；生物识别数据仅在实现此目的所需的时间内保留，且无论如何不会超过你最后一次使用 Freebuff 后的三年。删除 Freebuff 账户时，我们会要求 Didit 删除你的验证信息；因滥用而被暂停的账户除外。"
+    "Freebuff 会保留验证结果、你证件的带密钥哈希值（绝不会保留证件号码本身）、签发国家或地区、证件类型、评分以及 Didit 提供的警告。我们不会保留你的证件照片、自拍照，也不会保留证件上的姓名和出生日期。Didit 保存副本的时间不会超过我们在 Didit 账户中设置的保留期限，期满后会将其删除。生物识别数据仅在实现此目的所需的时间内保留，且最迟会在你最后一次使用 Freebuff 后三年内删除。删除 Freebuff 账户时，我们会要求 Didit 删除你的验证信息，因滥用而被停用的账户除外。"
   ],
   [
     "Freebuff is free because each person gets one free account. By accepting these terms, the identity you just verified (your ID document and your face) is locked to this Freebuff account.",
-    "Freebuff 免费使用，是因为每个人都可以拥有一个免费账户。接受这些条款后，你刚刚验证的身份（身份证件和人脸）将绑定到此 Freebuff 账户。"
+    "每人仅限一个免费账户，Freebuff 才能免费提供服务。接受这些条款后，你刚验证的身份（身份证件和人脸）将与此 Freebuff 账户绑定。"
   ],
   [
     "Verifying with a false, forged or altered identity, or with someone else's, is also a violation: it leads to the permanent suspension of the account and of every account that shares a device with it.",
-    "使用虚假、伪造或篡改的身份进行验证，或使用他人的身份验证，同样属于违规：该账户以及所有共用设备的账户都将被永久暂停。"
+    "使用虚假、伪造或篡改的身份信息，或冒用他人身份进行验证，同样属于违规。该账户以及所有与其共用设备的账户都将被永久封禁。"
   ],
   [
     "If you believe we made a mistake, contact support before creating another account.",
@@ -565,7 +565,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Verify your identity with a photo of your ID and a short selfie to get a verified badge.",
-    "上传身份证件照片并拍摄一段简短自拍，以验证身份并获得已验证徽章。"
+    "上传身份证件照片并录制一段简短的自拍视频，即可验证身份并获得认证徽章。"
   ],
   [
     "Could not save your consent.",
@@ -609,7 +609,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Still not working? You can request a review of your region.",
-    "仍然无法解决？你可以申请审核所在地区。"
+    "仍然无法解决？你可以申请复核所在地区。"
   ],
   [
     "We couldn’t confirm your region yet. Keep using Freebuff from your usual home or mobile connection and try again later.",
@@ -617,7 +617,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Your region is confirmed. It can take up to an hour to apply everywhere.",
-    "已确认你所在的地区。此更改可能需要最多一小时才能全面生效。"
+    "已确认你所在的地区。此更改最多需要一小时才能全面生效。"
   ],
   [
     "Verified country",
@@ -637,7 +637,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Email changed.",
-    "电子邮件已更改。"
+    "邮箱已更改。"
   ],
   [
     "Confirm change",
@@ -645,7 +645,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Email and password",
-    "电子邮件和密码"
+    "邮箱和密码"
   ],
   [
     "Sign-in methods aren’t available in this environment.",
@@ -669,11 +669,11 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Your answers to Freebuff's quick questions. They choose which sponsors you see in Freebuff, stay with Freebuff and are never sent to ad networks.",
-    "你对 Freebuff 快速问题的回答将用于决定你在 Freebuff 中看到哪些赞助内容。这些回答会保留在 Freebuff，不会发送给广告网络。"
+    "你对 Freebuff 简短问题的回答会决定你看到哪些赞助商。这些回答仅保留在 Freebuff，不会发送给广告网络。"
   ],
   [
     "These choose which sponsors you see in Freebuff. They stay with Freebuff and are never sent to ad networks. Change or clear any of them; your reward hours are kept.",
-    "这些回答用于决定你在 Freebuff 看到哪些赞助内容。回答仅保留在 Freebuff，不会发送给广告网络。你可以更改或清除回答，已获得的奖励时长会保留。"
+    "这些回答会决定你在 Freebuff 中看到哪些赞助商。回答仅保留在 Freebuff，不会发送给广告网络。你可以修改或清除任何回答，已获得的奖励时长会保留。"
   ],
   [
     "Clear all answers",
@@ -813,7 +813,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "New browser profile name",
-    "新浏览器配置名称"
+    "新浏览器配置文件名称"
   ],
   [
     "Local browser page",
@@ -833,7 +833,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Compressed archive",
-    "压缩归档文件"
+    "压缩文件"
   ],
   [
     "PowerPoint deck",
@@ -861,7 +861,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Available in Freebuff Desktop",
-    "可在 Freebuff Desktop 中使用"
+    "可在 Freebuff 桌面版中使用"
   ],
   [
     "This Discord account claimed its join reward on another Freebuff account.",
@@ -873,7 +873,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Join the Freebuff Discord to receive your subscriber role.",
-    "加入 Freebuff Discord 以获得订阅用户身份组。"
+    "加入 Freebuff Discord 以获得订阅者身份组。"
   ],
   [
     "Discord disconnected.",
@@ -909,7 +909,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Hong Kong SAR China",
-    "中国香港"
+    "中国香港特别行政区"
   ],
   [
     "North Korea",
@@ -921,7 +921,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Macao SAR China",
-    "中国澳门"
+    "中国澳门特别行政区"
   ],
   [
     "Norfolk Island",
@@ -989,7 +989,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Suspended",
-    "已封禁"
+    "已停用"
   ],
   [
     "Start appeal",
@@ -1009,7 +1009,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Confirm each rule. These are the rules accounts are suspended for.",
-    "请逐条确认规则。违反这些规则会导致账户被封禁。"
+    "请逐条确认规则。违反这些规则会导致账户被停用。"
   ],
   [
     "Billing interval",
@@ -1021,7 +1021,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "The appeal flow as a suspended account sees it. Nothing is signed, sent or charged.",
-    "这是封禁账户用户看到的申诉流程。不会签署、发送或扣款。"
+    "这是账户被停用后用户看到的申诉流程。预览时不会签署或发送任何内容，也不会扣款。"
   ],
   [
     "In good standing",
@@ -1037,7 +1037,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "I accept that my plan will not renew and the paid year is not refunded",
-    "我确认套餐不会续订，已付费的年度费用不予退款"
+    "我同意套餐到期后不再续订，已支付的年费不予退还"
   ],
   [
     "Choose a reason",
@@ -1065,11 +1065,11 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "To confirm that each person holds only one free Freebuff account, we use Didit (Didit Identity S.L.), an identity verification provider, to check a photo of your government ID and a short video selfie, and to check the network you connect from.",
-    "为确认每人仅持有一个 Freebuff 免费账户，我们会使用身份验证服务商 Didit（Didit Identity S.L.）核验你的政府签发证件照片和一段简短自拍视频，并检查你连接所用的网络。"
+    "为确认每人仅持有一个 Freebuff 免费账户，我们会委托身份验证服务商 Didit（Didit Identity S.L.）核验由政府签发的本人身份证件照片和一段简短的自拍视频，并检查你所用的网络。"
   ],
   [
     "Use only your own, genuine identity. A verification that uses a false, forged or altered document, someone else's identity, or a photo or video that is not a live capture of you, or that uses an identity already used on another Freebuff account, leads to the permanent suspension of every associated account.",
-    "只能使用你本人真实身份。若验证使用虚假、伪造或篡改的证件、他人身份、非本人实时拍摄的照片或视频，或已用于其他 Freebuff 账户的身份，所有关联账户都将被永久封禁。"
+    "请仅使用本人的真实身份进行验证。如使用虚假、伪造或篡改的证件、他人的身份、未实时拍摄你本人的照片或视频，或已用于其他 Freebuff 账户的身份，所有关联账户都将被永久封禁。"
   ],
   [
     "You agree that you will not create, use or control any other Freebuff account, including by verifying, or trying to verify, the same identity on another account, now or in the future.",
@@ -1077,7 +1077,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "A suspension for abuse applies to the person, not just one account: if an account verified with your identity is suspended for how it was used, every other account verified with the same identity is suspended too, including accounts verified later. Being verified does not exempt an account from any of our rules.",
-    "因滥用而封禁针对的是个人，而不只是单个账户：如果一个使用你身份验证的账户因使用方式被封禁，所有使用相同身份验证的其他账户也会被封禁，包括之后验证的账户。完成身份验证并不意味着账户可以不遵守任何规则。"
+    "因滥用而采取的停用措施适用于个人。如果使用你身份验证的账户因使用不当被停用，所有用同一身份验证的其他账户也会被停用，包括日后验证的账户。通过身份验证后，账户仍须遵守所有规则。"
   ],
   [
     "Could not load verification.",
@@ -1085,7 +1085,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Freebuff gives each person one free account. Some activity on this account means we need to confirm that, so please verify your identity with a photo of your ID and a short selfie.",
-    "Freebuff 为每人提供一个免费账户。此账户上的某些活动需要我们确认这一点，请使用证件照片和简短自拍完成身份验证。"
+    "Freebuff 为每人提供一个免费账户。由于此账户上的某些活动，我们需要确认你只持有一个免费账户。请用证件照片和一段简短的自拍视频完成身份验证。"
   ],
   [
     "Identity verification",
@@ -1101,11 +1101,11 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "It takes a few minutes: a photo of your ID and a short selfie, run by our verification partner, Didit. Use your own, genuine ID: a false or borrowed identity, or one already used on another account, leads to a permanent suspension of every account involved.",
-    "验证由我们的合作伙伴 Didit 处理，需要几分钟：拍摄证件照片并录制一段简短自拍。请使用本人真实证件：虚假或借用的身份，或已用于其他账户的身份，都会导致涉及的所有账户被永久封禁。"
+    "验证由我们的合作伙伴 Didit 负责，需要几分钟。请拍摄证件照片并录制一段简短的自拍视频。请使用本人的真实证件。使用虚假身份、借用他人身份或使用已用于其他账户的身份，都会导致所有相关账户被永久封禁。"
   ],
   [
     "This account has been suspended because the identity verified on it is already used on another Freebuff account.",
-    "此账户已被封禁，因为用于验证此账户的身份已用于另一个 Freebuff 账户。"
+    "此账户已被停用，因为用于验证的身份已在另一个 Freebuff 账户上使用。"
   ],
   [
     "I consent to Freebuff and Didit processing my ID document and biometric data (facial geometry) as described above.",
@@ -1197,7 +1197,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Answers cleared. Sponsors are no longer matched to them.",
-    "回答已清除。赞助商将不再与这些回答匹配。"
+    "回答已清除。系统将不再根据这些回答匹配赞助商。"
   ],
   [
     "Hide answers",
@@ -1205,11 +1205,11 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Profile answers aren’t available in this environment.",
-    "此环境暂不支持个人资料回答。"
+    "此环境暂不支持个人资料问答。"
   ],
   [
     "Clearing your answers stops sponsors being matched to them.",
-    "清除回答后，赞助商将不再与这些回答匹配。"
+    "清除回答后，系统将不再根据这些回答匹配赞助商。"
   ],
   [
     "Use a mobile number instead of a landline.",
@@ -1229,7 +1229,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Your account is suspended",
-    "你的账户已暂停使用"
+    "你的账户已被停用"
   ],
   [
     "your account’s Standing page",
@@ -1237,7 +1237,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "A plan replaces phone verification on this account. Once it’s active you’ll come straight back here to continue.",
-    "此账户可通过套餐替代手机验证。套餐生效后，你会直接返回此处继续操作。"
+    "此账户可通过订阅套餐免去手机验证。套餐生效后，你会直接返回此处继续操作。"
   ],
   [
     "Analyzing account activity…",
@@ -1333,7 +1333,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Today’s join rewards are claimed. Check again tomorrow.",
-    "今天的加入奖励已领取，请明天再来查看。"
+    "今天的加入奖励已领完，请明天再来查看。"
   ],
   [
     "Your Discord account was less than 7 days old when you joined. This reward is not available.",
@@ -1369,7 +1369,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Daily hours on a free account",
-    "免费账户每日时长"
+    "免费账户每日可用时长"
   ],
   [
     "Delete account",
@@ -1581,7 +1581,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Connect and join the Freebuff Discord to earn 6 hours as a new member.",
-    "关联账户并加入 Freebuff Discord，新成员可获得 6 小时。"
+    "关联账户并加入 Freebuff Discord，新成员可获得 6 小时奖励。"
   ],
   [
     "This account's region is set to limited access, so verifying a country can't change it. Your daily allowance is 5 hours. If you think this is wrong, you can request a review below.",
@@ -1617,7 +1617,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Buy US$25",
-    "购买 US$25"
+    "购买 US$25 的额度"
   ],
   [
     "Add card and enable.",
@@ -1641,7 +1641,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Your region is confirmed; full access is back. It can take up to an hour to apply everywhere.",
-    "所在地区已确认，完整访问权限已恢复。所有位置最多可能需要一小时才会生效。"
+    "所在地区已确认，完整访问权限已恢复。最多需要一小时才能全面生效。"
   ],
   [
     "Wrong region? You can request a review.",
@@ -1665,11 +1665,11 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "A photo of an ID issued in Canada (passport, national ID card, driving licence or residence permit) and a short selfie.",
-    "需要提供 Canada 签发的身份证件照片（护照、国民身份证、驾照或居留许可）以及一段简短自拍。"
+    "需要提供 Canada 签发的身份证件照片（护照、国民身份证、驾照或居留许可）以及一段简短的自拍视频。"
   ],
   [
     "We’ll check that this connection is in Canada. Use your own device on home internet or mobile data. A verified country lasts 30 days on every app.",
-    "我们会检查此网络连接是否位于 Canada。请使用自己的设备连接家庭网络或移动数据。验证后的国家或地区在所有应用中有效期为 30 天。"
+    "我们会检查此网络连接是否位于 Canada。请使用自己的设备连接家庭网络或移动数据。国家或地区的验证结果在所有应用中均有效，有效期为 30 天。"
   ],
   [
     "Verify again after Nov 1",
@@ -1677,7 +1677,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "This removes the secret from project app. Code that depends on it may stop working.",
-    "这会从 project app 中移除此密钥。依赖它的代码可能会停止工作。"
+    "这会从 project app 中移除此密钥。依赖此密钥的代码可能无法继续运行。"
   ],
   [
     "Repeatable · up to 3×",
@@ -1777,7 +1777,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Buy US$8",
-    "购买 US$8"
+    "购买 US$8 的额度"
   ],
   [
     "US$8 for 500 hours",
@@ -1789,7 +1789,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Buy US$25",
-    "购买 US$25"
+    "购买 US$25 的额度"
   ],
   [
     "US$25 for 500 hours",
@@ -1801,7 +1801,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Buy US$60",
-    "购买 US$60"
+    "购买 US$60 的额度"
   ],
   [
     "US$60 for 500 hours",
@@ -1813,7 +1813,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path'),asse
   ],
   [
     "Buy $1,000.50",
-    "购买 $1,000.50"
+    "购买 $1,000.50 的额度"
   ],
   [
     "$1,000.50 for 500 hours",

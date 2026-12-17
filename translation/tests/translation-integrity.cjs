@@ -13,10 +13,11 @@ const patterns = context.__patterns.map(([re]) => re.source + '/' + re.flags)
 assert.equal(new Set(patterns).size, patterns.length, 'no duplicate regex rules hide later translations')
 for (const [en, zh] of context.__exact) {
   assert.ok(zh && typeof zh === 'string', `nonempty translation: ${en}`)
+  assert.equal(context.__FREEBUFF_ZH_PATCH__.translate(zh), zh, `stable on repeat: ${en}`)
   for (const amount of en.match(/\$\d+(?:\.\d+)?/g) ?? []) {
     const number = amount.slice(1)
     assert.ok(zh.includes(amount) || zh.includes(number + ' 美元') || zh.includes(number + '美元'), `preserve ${amount}: ${en}`)
   }
 }
-assert.equal(context.__FREEBUFF_ZH_PATCH__.version, '0.10.14')
+assert.equal(context.__FREEBUFF_ZH_PATCH__.version, '0.10.15')
 console.log(`PASS: ${keys.length} unique dictionary entries and ${patterns.length} unique dynamic rules`)

@@ -13,7 +13,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "Use the account you just signed in with.",
-    "使用你刚刚登录的账号。"
+    "使用你刚刚登录的账户。"
   ],
   [
     "Starting your download…",
@@ -113,7 +113,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "Start mission",
-    "开始目标"
+    "开始执行目标"
   ],
   [
     "Couldn’t check agents. Try again.",
@@ -273,15 +273,15 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "Your provider",
-    "你的提供方"
+    "你的服务商"
   ],
   [
     "Checking the agent…",
-    "正在检查代理…"
+    "正在检查智能体…"
   ],
   [
     "This provider changed or was removed. Choose it again, or pick another model.",
-    "此提供方已更改或移除。请重新选择，或改选其他模型。"
+    "此服务商已更改或移除。请重新选择，或改选其他模型。"
   ],
   [
     "Changes could not be saved in this browser.",
@@ -353,7 +353,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "Batch runs",
-    "批次运行"
+    "批量运行"
   ],
   [
     "Cancel microphone request",
@@ -385,7 +385,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "Composer closed",
-    "撰写框已关闭"
+    "输入框已关闭"
   ],
   [
     "Copy a legacy project",
@@ -465,7 +465,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "Couldn’t reach Sites. Check your connection and try again.",
-    "无法连接到 Sites。请检查网络连接后重试。"
+    "无法连接到站点服务。请检查网络连接后重试。"
   ],
   [
     "Couldn’t read local branches.",
@@ -613,7 +613,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "Open this new chat in Desktop to choose its runtime.",
-    "请在 Desktop 中打开此新聊天，以选择运行环境。"
+    "请在桌面版中打开此新聊天，以选择运行环境。"
   ],
   [
     "Or start a cloud project…",
@@ -641,7 +641,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "Questions complete",
-    "问题已完成"
+    "问题已全部答完"
   ],
   [
     "Queued for cloud execution…",
@@ -657,7 +657,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "Repositories that changed",
-    "发生更改的代码库"
+    "有更改的代码仓库"
   ],
   [
     "Resolve a saved draft before starting another chat.",
@@ -685,7 +685,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "Sites usage limit reached. Try again later.",
-    "已达到 Sites 使用上限，请稍后重试。"
+    "已达到站点使用上限，请稍后重试。"
   ],
   [
     "Skip these questions",
@@ -693,7 +693,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "Slide to choose how much effort Freebuff puts into each reply. Fast answers quickly; Powerful thinks longest.",
-    "滑动以选择 Freebuff 为每条回复投入的思考力度。“快速”响应迅速；“强力”思考时间最长。"
+    "滑动可调整 Freebuff 每次回复时的思考强度。“快速”模式响应快，“强大”模式思考时间最长。"
   ],
   [
     "Start this free agent run?",
@@ -705,7 +705,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "Stop mission",
-    "停止目标"
+    "停止执行目标"
   ],
   [
     "Stop response",
@@ -717,7 +717,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "The desktop and workspace accounts differ. Reopen Freebuff Desktop and sign in again.",
-    "桌面应用与工作区使用的账户不同。请重新打开 Freebuff 桌面版 并重新登录。"
+    "桌面版与工作区使用的账户不同。请重新打开 Freebuff 桌面版并再次登录。"
   ],
   [
     "The local chat connection changed",
@@ -789,11 +789,11 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "Transcription took too long. Please try again.",
-    "转录耗时过长，请重试。"
+    "语音转写超时，请重试。"
   ],
   [
     "Try again to open this page.",
-    "请重试以打开此页面。"
+    "请重新尝试打开此页面。"
   ],
   [
     "Update Freebuff Desktop to start a worktree from the selected branch.",
@@ -813,7 +813,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "Verify my phone number",
-    "验证我的电话号码"
+    "验证我的手机号码"
   ],
   [
     "Waiting for microphone permission",
@@ -833,7 +833,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "Your account cannot access Sites.",
-    "你的账户无权访问 Sites。"
+    "你的账户无权使用站点功能。"
   ],
   [
     "Your account changed. Reopen Freebuff Desktop.",
@@ -841,15 +841,19 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "Your cloud environment has reached its resource limit. Open this chat in the Desktop app to continue locally.",
-    "云端环境已达到资源上限。请在 桌面应用中打开此聊天，以在本地继续。"
+    "云端环境已达到资源上限。请在桌面版中打开此聊天，以便在本地继续。"
   ],
   [
     "Your computer is offline. You can keep chatting; open Freebuff Desktop to reconnect files and terminals.",
-    "你的电脑当前处于离线状态。你可以继续聊天；打开 Freebuff 桌面版 即可重新连接文件和终端。"
+    "你的电脑当前处于离线状态。你可以继续聊天。打开 Freebuff 桌面版即可重新连接文件和终端。"
   ],
   [
-    "Answer all 全部回答",
-    "Not answered 未回答"
+    "Answer all",
+    "全部回答"
+  ],
+  [
+    "Not answered",
+    "未回答"
   ],
   [
     "Your active session is using Model A. End it before switching to Model B.",
@@ -865,6 +869,6 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
   ],
   [
     "No repository matches “demo”.",
-    "没有与“demo”匹配的代码库。"
+    "没有与“demo”匹配的代码仓库。"
   ]
 ];for(const [en,zh]of cases){assert.equal(c.__FREEBUFF_ZH_PATCH__.translate(en),zh,en);assert.equal(c.__FREEBUFF_ZH_PATCH__.translate(zh),zh)};console.log('PASS: '+cases.length*2+' Freebuff 0.10.0 translation assertions')
