@@ -1,7 +1,7 @@
 # Freebuff 汉化助手 · Windows / macOS 简体中文
 
 [![最新版本](translation/docs/release-badge.svg)](https://github.com/Kfowever/freebuff-zh-patch/releases/latest)
-[![MIT 许可证](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![MITNC-1.0 许可证（含附加条款）](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![支持 Windows x64](https://img.shields.io/badge/Windows-x64-0078D4)](#windows-安装要求)
 [![macOS 0.0.212](https://img.shields.io/badge/macOS-0.0.212-8250DF)](#macos-安装)
 
@@ -33,7 +33,7 @@ Freebuff 更新后，退出应用并双击 **检查更新.cmd**。如需查看�
 
 Windows 更新助手会向本项目 GitHub 获取清单与补丁。共用的界面译文脚本不联网，不上传账号、项目或聊天数据。品牌、模型、代码、路径及用户内容保留原文。
 
-[高级用法与发布维护](translation/docs/installation.md) · [贡献译文](.github/CONTRIBUTING.md) · [开发验证](translation/tests/README.md) · [MIT 许可证](LICENSE)
+[高级用法与发布维护](translation/docs/installation.md) · [贡献译文](.github/CONTRIBUTING.md) · [开发验证](translation/tests/README.md) · [MITNC-1.0 许可证（含附加条款）](LICENSE)
 
 Unofficial Freebuff Chinese localization / Simplified Chinese language pack for Windows and macOS. Freebuff 及其商标、软件版权归各自权利人所有。
 
