@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "0.10.15",
+  "version": "0.10.16",
   "minInstallerVersion": "0.11.0",
   "appVersions": [
     "0.0.196.0",
@@ -16,10 +16,11 @@
     "0.0.209.0",
     "0.0.210.0",
     "0.0.211.0",
-    "0.0.212.0"
+    "0.0.212.0",
+    "0.0.213.0"
   ],
   "files": {
-    "freebuff-zh-cn.js": "55fae4a7ddc95a9c63ffc2b5ba34f2244841c5a9c853767a54d07e0cbff810be",
+    "freebuff-zh-cn.js": "a0d8ced371f179ba08c031af062526003511afa366f6200487cd9c36393c2c73",
     "profiles/0.0.196.0.json": "2716c4473a112dc61fa55f50aa030719ccdc212d7aa31031e65699a47083ecb0",
     "profiles/0.0.198.0.json": "86d3ced7f2318849d6861b4bd8454ae56470675f9cc7cbbac50278058acbd639",
     "profiles/0.0.200.0.json": "c5f8479e4055f9e4c33d584ff962b0c6a42ed48aa72226a14f71dfa4cb04c249",
@@ -33,6 +34,7 @@
     "profiles/0.0.209.0.json": "f740e39e44e5f5cfcdbb91e6419c50eafbe703ba0c2049802f46fe37b017531a",
     "profiles/0.0.210.0.json": "91e1cf5db77b29408e797188346822ad9b0e7a589b0b0415f04f1c316c885f9d",
     "profiles/0.0.211.0.json": "35eb022dac45f2073c9e7405f29e14776cbe176d176fdefac31201e84399ccba",
-    "profiles/0.0.212.0.json": "5a9aef895e6a5d0e3120b504461d5a599d78db708fae86119c4adf091e6158db"
+    "profiles/0.0.212.0.json": "5a9aef895e6a5d0e3120b504461d5a599d78db708fae86119c4adf091e6158db",
+    "profiles/0.0.213.0.json": "7849e50843612ad7a00b797a2f00ec77f4cf6883592cb6e23a560b1ac87c2116"
   }
 }

@@ -59,7 +59,7 @@ FREEBUFF_STATE="$HOME/Library/Application Support/FreebuffZhPatch" \
 
 ## 支持版本
 
-支持从 **0.0.208.0** 到 **0.0.212.0** 的大部分版本。Apple 芯片和 Intel 共用同一安装包。
+支持从 **0.0.208.0** 到 **0.0.213.0** 的大部分版本。Apple 芯片和 Intel 共用同一安装包。
 
 ## 新增一个 macOS profile
 

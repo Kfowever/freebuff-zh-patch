@@ -134,6 +134,45 @@ function runScenario(name, container, tag = 'a', expected = 'Plan') {
   equal(dialog.textContent, '确认移除 3 个工作树？', 'cleanup confirmation stays stable')
 }
 
+{
+  const root = element('main')
+  const editor = element('section', root, { class: 'fb-video-editor' })
+  const play = element('button', editor, { 'aria-label': 'Play', title: 'Play' })
+  play.textContent = 'Play'
+  const track = element('span', editor, { class: 'fb-video-track-name' })
+  track.textContent = 'Play'
+  const tab = element('span', root)
+  tab.textContent = 'Light'
+  editor.childNodes.push(play, track)
+  root.childNodes.push(editor, tab)
+  boot(root)
+  equal(play.textContent, '播放', 'video playback control')
+  equal(play.getAttribute('aria-label'), '播放', 'video playback accessibility label')
+  equal(track.textContent, 'Play', 'user-created track title is preserved')
+  equal(tab.textContent, '浅色', 'light theme stays distinct from a font weight')
+}
+
+{
+  const root = element('main')
+  const hint = 'Write anything for Buffy to see, or type / for blocks'
+  const note = element('div', root, {
+    class: 'fb-doc-block fb-doc-block--draft', contenteditable: 'true',
+    'aria-label': hint, 'data-placeholder': hint, title: 'Play',
+  })
+  note.textContent = 'Toggle scratchpad'
+  const gallery = element('div', root, { class: 'fb-gallery-new' })
+  const create = element('span', gallery)
+  create.textContent = 'New'
+  gallery.childNodes.push(create)
+  root.childNodes.push(note, gallery)
+  boot(root)
+  equal(note.getAttribute('data-placeholder'), '写下想让 Buffy 看到的内容，或输入 / 插入内容块', 'scratchpad hint')
+  equal(note.getAttribute('aria-label'), note.getAttribute('data-placeholder'), 'scratchpad accessible name')
+  equal(note.textContent, 'Toggle scratchpad', 'preserve the note body')
+  equal(create.textContent, '新建', 'gallery creation action')
+}
+
+runScenario('video source code', element('div', null, { class: 'fb-video-code' }))
 runScenario('chat link', element('div', null, { class: 'bubble' }))
 runScenario('chat button', element('div', null, { class: 'bubble' }), 'button')
 runScenario('sticky user summary', element('div', null, { class: 'user-sticky-bubble' }), 'span')

@@ -47,7 +47,7 @@ for(const [url,top,expected]of [['https://freebuff.com/workspace',true,1],['http
   assert.equal(shown.options, unrelated)
   assertions += 13
 }
-for (const profileName of ['0.0.208.0', '0.0.209.0', '0.0.210.0', '0.0.211.0', '0.0.212.0', '0.0.212.0-mac']) {
+for (const profileName of ['0.0.208.0', '0.0.209.0', '0.0.210.0', '0.0.211.0', '0.0.212.0', '0.0.212.0-mac', '0.0.213.0', '0.0.213.0-mac']) {
   const version = profileName.replace(/-mac$/, '')
   const profile = JSON.parse(fs.readFileSync(path.join(__dirname, `../library/profiles/${profileName}.json`), 'utf8'))
   assert.equal(profile.appVersion, version)
@@ -79,7 +79,9 @@ for (const profileName of ['0.0.208.0', '0.0.209.0', '0.0.210.0', '0.0.211.0', '
   for (const [href, isWindow, inject] of [
     [localUrl('companion/renderer/companion.html'), true, true],
     [localUrl('browser-dialog.html'), false, true],
-    [localUrl('computer-guide.html'), true, version === '0.0.212.0'],
+    [localUrl('computer-guide.html'), true, ['0.0.212.0', '0.0.213.0'].includes(version)],
+    ['https://freebuff.com/buffy/note', true, true],
+    ['https://freebuff.com/artifact-render#standing', true, version !== '0.0.213.0'],
     [localUrl('computer-guide.html') + '.bak', true, false],
     [localUrl('some-other-page.html'), true, false],
     [localUrl('browser-dialog.html') + '.bak', false, false],

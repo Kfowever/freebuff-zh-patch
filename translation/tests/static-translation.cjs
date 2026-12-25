@@ -19,6 +19,12 @@ vm.runInThisContext(fs.readFileSync(patchPath, 'utf8'), { filename: patchPath })
 const translate = global.__FREEBUFF_ZH_PATCH__.translate
 
 const cases = [
+  ['Toggle scratchpad', '显示或隐藏随手记'],
+  ['Write anything for Buffy to see, or type / for blocks', '写下想让 Buffy 看到的内容，或输入 / 插入内容块'],
+  ['Show line 23 in main.tsx', '在 main.tsx 中查看第 23 行'],
+  ['Transcript for Intro $&.mp4', 'Intro $&.mp4 的转写文本'],
+  ['Exporting, 42% done. Cancel the export', '正在导出，已完成 42%。点击取消导出'],
+  ['Couldn’t fetch the latest code. Started from your local dev/213.', '未能获取最新代码，已从本地 dev/213 启动。'],
   ['You reached Gold Fire!', '你已达到“金焰”等级！'],
   ['You earned Streak Fire. Reach a 14-day streak to unlock Gold Streak.', '已解锁“橙焰”主题。连续使用 14 天即可解锁“金焰”主题。'],
   ['About 1,234 people use Rainbow Streak', '约有 1,234 人使用“彩虹焰”'],
@@ -254,7 +260,7 @@ const cases = [
   ['Effort', '投入程度'],
   ['Minimal — only a major concrete gain', '最小 — 仅追求重大且具体的改进'],
   ['Lean — buy clear improvements', '精简 — 追求明确改进'],
-  ['Balanced — refine while gains are clear', '平衡 — 在收益明确时继续改进'],
+  ['Balanced — refine while gains are clear', '均衡 — 在收益明确时继续改进'],
   ['Thorough — pursue smaller credible gains', '详尽 — 即使改进幅度较小，只要有把握就继续'],
   ['Exhaustive — stop when gains are marginal', '穷尽 — 直到改进微乎其微时才停止'],
   ['Explore', '探索'],
@@ -274,7 +280,10 @@ const cases = [
   ['Reload Freebuff', '重新加载 Freebuff'],
   ['100% free agent', '100% 免费智能体'],
   ['Images', '图像'],
-  ['Balanced', '平衡'],
+  ['Balanced', '均衡'],
+  ['New Video: start a chat', '新建视频：开始聊天'],
+  ['Powerful — Use Powerful instead.', '强大 — 改用强大模式。'],
+  ['Harness: Freebuff', '运行环境：Freebuff'],
   ["Some models aren't available in Japan yet", '部分模型暂未在日本提供'],
   [
     "DeepSeek V4 Flash 07/31 is paused here after a steep price increase — pausing it is what keeps these sessions free for everyone. We're working to bring it back.",
